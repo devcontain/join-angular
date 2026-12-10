@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { inject, signal } from '@angular/core';
 import { HostListener } from '@angular/core';
@@ -6,7 +6,7 @@ import { Contact } from '../../core/services/contact-service';
 import { Subtask } from '../../models/task-models';
 import { Contact as ContactModel } from '../../models/task-models';
 import { Task as TaskModel } from '../../models/task-models';
-import { Task as TaskService } from '../../core/services/task-service';
+import { Task as TaskService, TaskStatus } from '../../core/services/task-service';
 import { Router } from '@angular/router';
 
 @Component({
@@ -40,6 +40,10 @@ export class TaskForm {
 
   readonly formSubmitted = signal(false);
   readonly taskCreated = signal(false);
+
+  readonly status = input<TaskStatus>('todo');
+  readonly isModal = input(false);
+  readonly closed = output<void>();
 
   onDateChange(date: string): void {
     if (!date) return;
@@ -212,13 +216,18 @@ export class TaskForm {
 
     const task = this.getTaskData();
 
-    this.taskService.addTask(task);
+    this.taskService.addTask(task, this.status());
     this.clearForm();
     this.taskCreated.set(true);
 
     setTimeout(() => {
       this.taskCreated.set(false);
-      this.router.navigate(['/board']);
+
+      if (this.isModal()) {
+        this.closed.emit();
+      } else {
+        this.router.navigate(['/board']);
+      }
     }, 1500);
   }
 }

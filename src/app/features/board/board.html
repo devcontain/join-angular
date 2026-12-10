@@ -2,7 +2,7 @@
     <section class="board-head">
         <div class="place-bord-header-botton">
             <h1 class="board">Board</h1>
-            <button type="button" class="add-task-new-button" aria-label="Add task"></button>
+            <button type="button" class="add-task-new-button" aria-label="Add task" (click)="openAddTask()"></button>
         </div>
 
         <div class="place-search-task">
@@ -17,7 +17,7 @@
                 </button>
             </form>
 
-            <button type="button" class="add-task-button">
+            <button type="button" class="add-task-button" (click)="openAddTask()">
                 Add task +
             </button>
         </div>
@@ -27,7 +27,8 @@
         <div class="single-task-head">
             <div class="place-bord-buttons">
                 <h2 class="single-task-header">To do</h2>
-                <button type="button" class="style-task-button" aria-label="Add task to To do"></button>
+                <button type="button" class="style-task-button" aria-label="Add task to To do"
+                    (click)="openAddTask('todo')"></button>
             </div>
 
             <div class="single-task" id="to_do_place" cdkDropList cdkScrollable [cdkDropListData]="taskservice.todo()"
@@ -51,7 +52,8 @@
         <div id="in_progress_head" class="single-task-head">
             <div class="place-bord-buttons">
                 <h2 class="single-task-header">In progress</h2>
-                <button type="button" class="style-task-button" aria-label="Add task to In progress"></button>
+                <button type="button" class="style-task-button" aria-label="Add task to In progress"
+                    (click)="openAddTask('tasksinprogress')"></button>
             </div>
 
             <div class="single-task" id="in_progress_place" cdkDropList cdkScrollable
@@ -75,7 +77,8 @@
         <div id="await_feedback_head" class="single-task-head">
             <div class="place-bord-buttons">
                 <h2 class="single-task-header">Await feedback</h2>
-                <button type="button" class="style-task-button" aria-label="Add task to Await feedback"></button>
+                <button type="button" class="style-task-button" aria-label="Add task to Await feedback"
+                    (click)="openAddTask('awaitingfeedback')"></button>
             </div>
 
             <div class="single-task" id="await_feedback_place" cdkDropList cdkScrollable
@@ -124,4 +127,12 @@
 @if (selectedTask(); as task) {
 <app-task-modal [task]="task" (closed)="closeTask()" (delete)="deleteTask($event)"
     (subtaskChanged)="taskservice.toggleSubtask($event.taskId, $event.subtaskId)" />
+}
+
+@if (newTaskStatus(); as status) {
+<div class="add-task-overlay" (click)="closeAddTask()">
+    <div class="add-task-modal" (click)="$event.stopPropagation()">
+        <app-task-form [status]="status" [isModal]="true" (closed)="closeAddTask()" />
+    </div>
+</div>
 }

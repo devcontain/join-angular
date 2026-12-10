@@ -2,6 +2,8 @@ import { Service, signal } from '@angular/core';
 import { Task as TaskModel } from '../../models/task-models';
 import * as guest from '../../data/guest-tasks';
 
+export type TaskStatus = 'todo' | 'tasksinprogress' | 'awaitingfeedback' | 'done';
+
 @Service()
 export class Task {
     readonly todo = signal<TaskModel[]>(structuredClone(guest.todo));
@@ -9,8 +11,8 @@ export class Task {
     readonly awaitingfeedback = signal<TaskModel[]>(structuredClone(guest.awaitingfeedback));
     readonly done = signal<TaskModel[]>(structuredClone(guest.done));
 
-    addTask(task: TaskModel): void {
-        this.todo.update(tasks => [...tasks, task]);
+    addTask(task: TaskModel, status: TaskStatus = 'todo'): void {
+        this[status].update(tasks => [...tasks, task]);
     }
 
     toggleSubtask(taskId: number, subtaskId: number): void {

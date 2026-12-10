@@ -2,16 +2,17 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { TaskCard } from './task-card/task-card';
-import { Task } from '../../core/services/task-service';
+import { Task, TaskStatus } from '../../core/services/task-service';
 import { Task as TaskModel } from '../../models/task-models';
 import { TaskModal, } from './task-modal/task-modal';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { CdkScrollable } from '@angular/cdk/scrolling';
+import { TaskForm } from '../../shared/task-form/task-form';
 
 @Component({
-  imports: [CdkDropList, TaskCard, CdkDropListGroup, TaskModal, CdkScrollable, CdkDrag],
+  imports: [CdkDropList, TaskCard, CdkDropListGroup, TaskModal, CdkScrollable, CdkDrag, TaskForm],
   selector: 'app-board',
   styleUrl: './board.scss',
   templateUrl: './board.html',
@@ -19,6 +20,7 @@ import { CdkScrollable } from '@angular/cdk/scrolling';
 export class Board {
   readonly taskservice = inject(Task);
   readonly selectedTask = signal<TaskModel | null>(null);
+  readonly newTaskStatus = signal<TaskStatus | null>(null);
   private readonly breakpointObserver = inject(BreakpointObserver);
 
   search = signal('');
@@ -141,5 +143,13 @@ export class Board {
   filterArray(tasks: TaskModel[]): TaskModel[] {
     const search = this.search().trim().toLowerCase();
     return tasks.filter(task => task.title.toLowerCase().includes(search));
+  }
+
+  openAddTask(status: TaskStatus = 'todo'): void {
+    this.newTaskStatus.set(status);
+  }
+
+  closeAddTask(): void {
+    this.newTaskStatus.set(null);
   }
 }

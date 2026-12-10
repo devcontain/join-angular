@@ -222,6 +222,25 @@ h2.single-task-header {
     margin-bottom: 16px;
 }
 
+.add-task-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.add-task-modal {
+    position: relative;
+    background-color: white;
+    border-radius: 30px;
+    max-width: 95vw;
+    max-height: 95dvh;
+    overflow-y: auto;
+}
+
 @media (max-width: 1500px) {
     .board-body-task {
         flex-direction: column;

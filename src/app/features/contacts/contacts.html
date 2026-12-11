@@ -71,7 +71,7 @@
                             <span>Edit</span>
                         </button>
 
-                        <button type="button">
+                        <button type="button" (click)="deleteContact(contact)">
                             <img src="assets/images/delete.svg" alt="" />
                             <span>Delete</span>
                         </button>
@@ -108,8 +108,7 @@
 
 </main>
 
-<p>Modal geöffnet: {{ contactModalOpen() }}</p>
-
 @if (contactModalOpen() && selectedContact(); as contact) {
-<app-contact-modal [contact]="contact" (close)="closeContactModal()" />
+<app-contact-modal [contact]="contact" (close)="closeContactModal()" (delete)="deleteContact($event)"
+    (save)="updateContact($event)" />
 }

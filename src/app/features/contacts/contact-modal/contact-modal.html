@@ -12,35 +12,36 @@
 
             <div class="overlay-body-content">
                 <div class="profile-badge-big-box">
-                    <div class="profile-badge-big">
+                    <div class="profile-badge-big" [style.background-color]="contact().color">
                         {{ contact().firstname.charAt(0).toUpperCase() }}{{ contact().lastname.charAt(0).toUpperCase()
                         }}
                     </div>
                 </div>
 
-                <form class="edit-contact-form-box">
+                <form class="edit-contact-form-box"
+                    (submit)="$event.preventDefault(); saveContact(nameInput.value, emailInput.value, phoneInput.value)">
                     <div class="input-with-img-wrapper">
                         <input class="styled-input edit-contact-input focus-blue" type="text" name="name"
-                            placeholder="Name" aria-label="Name"
+                            placeholder="Name" aria-label="Name" #nameInput
                             [value]="contact().firstname + ' ' + contact().lastname" required />
                         <img src="assets/images/person.svg" alt="" />
                     </div>
 
                     <div class="input-with-img-wrapper">
                         <input class="styled-input edit-contact-input focus-blue" type="email" name="email"
-                            placeholder="Email" aria-label="Email" [value]="contact().email" required />
+                            placeholder="Email" aria-label="Email" #emailInput [value]="contact().email" required />
                         <img src="assets/images/mail.svg" alt="" />
                     </div>
 
                     <div class="input-with-img-wrapper">
 
                         <input class="styled-input edit-contact-input focus-blue" type="tel" name="phone"
-                            placeholder="Phone" aria-label="Phone" [value]="contact().phone" required />
+                            placeholder="Phone" aria-label="Phone" #phoneInput [value]="contact().phone" required />
                         <img src="assets/images/call.svg" alt="" />
                     </div>
 
                     <div class="edit-contact-form-buttons">
-                        <button type="button" class="white-button">
+                        <button type="button" class="white-button" (click)="deleteContact()">
                             <span>Delete</span>
                         </button>
 

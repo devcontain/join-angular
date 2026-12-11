@@ -239,6 +239,8 @@ h2.single-task-header {
     max-width: 95vw;
     max-height: 95dvh;
     overflow-y: auto;
+    padding: 48px;
+    box-sizing: border-box;
 }
 
 @media (max-width: 1500px) {

@@ -19,11 +19,22 @@ export class Contacts {
   }
 
   openContactModal(): void {
-    console.log('Edit-Button wurde geklickt');
     this.contactModalOpen.set(true);
   }
 
   closeContactModal(): void {
     this.contactModalOpen.set(false);
+  }
+
+  deleteContact(contact: ContactModel): void {
+    this.contactService.deleteContact(contact.id);
+    this.selectedContact.set(null);
+    this.closeContactModal();
+  }
+
+  updateContact(contact: ContactModel): void {
+    this.contactService.updateContact(contact);
+    this.selectedContact.set(contact);
+    this.closeContactModal();
   }
 }

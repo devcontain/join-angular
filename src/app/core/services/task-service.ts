@@ -1,6 +1,7 @@
 import { Service, signal } from '@angular/core';
 import { Task as TaskModel } from '../../models/task-models';
 import * as guest from '../../data/guest-tasks';
+import { Contact as ContactModel } from '../../models/contact-models';
 
 export type TaskStatus = 'todo' | 'tasksinprogress' | 'awaitingfeedback' | 'done';
 
@@ -37,6 +38,48 @@ export class Task {
                         }
                         : task
                 )
+            );
+        }
+    }
+
+    updateAssignedContact(updatedContact: ContactModel): void {
+        const lists = [
+            this.todo,
+            this.tasksinprogress,
+            this.awaitingfeedback,
+            this.done
+        ];
+
+        for (const list of lists) {
+            list.update(tasks =>
+                tasks.map(task => ({
+                    ...task,
+                    contacts: task.contacts.map(contact =>
+                        contact.id === updatedContact.id
+                            ? { ...contact, ...updatedContact }
+                            : contact
+                    )
+                }))
+            );
+        }
+    }
+
+    removeAssignedContact(id: number): void {
+        const lists = [
+            this.todo,
+            this.tasksinprogress,
+            this.awaitingfeedback,
+            this.done
+        ];
+
+        for (const list of lists) {
+            list.update(tasks =>
+                tasks.map(task => ({
+                    ...task,
+                    contacts: task.contacts.filter(contact =>
+                        contact.id !== id
+                    )
+                }))
             );
         }
     }

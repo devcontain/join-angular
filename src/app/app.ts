@@ -1,16 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, signal, computed } from '@angular/core';
+import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
 import { MenuModal } from './shared/menu-modal/menu-modal';
 import { Menu } from './shared/menu';
 import { Header } from './shared/header/header';
 import { Sidebar } from './shared/sidebar/sidebar';
-import { Summary } from './features/summary/summary';
-import { AddTask } from './features/add-task/add-task';
-import { Board } from './features/board/board';
-import { Contacts } from './features/contacts/contacts';
-import { PrivacyPolicy } from './features/privacy-policy/privacy-policy';
-import { LegalNotice } from './features/legal-notice/legal-notice';
-import { Help } from './features/help/help';
 
 @Component({
   selector: 'app-root',
@@ -18,14 +13,7 @@ import { Help } from './features/help/help';
     RouterOutlet,
     MenuModal,
     Header,
-    Sidebar,
-    Summary,
-    AddTask,
-    Board,
-    Contacts,
-    PrivacyPolicy,
-    LegalNotice,
-    Help
+    Sidebar
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss'
@@ -33,4 +21,17 @@ import { Help } from './features/help/help';
 export class App {
   protected readonly title = signal('join-angular');
   readonly menu = inject(Menu);
+  private readonly router = inject(Router);
+
+  readonly currentRoute = toSignal(
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      map(event => event.urlAfterRedirects)
+    ),
+    { initialValue: this.router.url }
+  );
+
+  readonly isLoginPage = computed(() =>
+    this.currentRoute().split(/[?#]/)[0] === '/login'
+  );
 }

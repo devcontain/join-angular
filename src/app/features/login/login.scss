@@ -1,0 +1,359 @@
+:host {
+    display: block;
+    min-height: 100dvh;
+}
+
+.login-page {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100dvh;
+    width: 100%;
+    background-color: #f6f7f8;
+    box-sizing: border-box;
+    padding: 140px 24px 100px;
+}
+
+.join-logo {
+    position: absolute;
+    top: 56px;
+    left: 56px;
+    width: 100px;
+    height: auto;
+    z-index: 10;
+    animation: logo-animation 1600ms ease-in-out both;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .logo-light {
+        display: none;
+    }
+}
+
+.login-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    animation: login-animation 1600ms ease-in-out both;
+}
+
+.login-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 652px;
+    max-width: 100%;
+    padding: 48px 80px;
+    background-color: white;
+    border-radius: 30px;
+    box-shadow: 0 0 14px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+
+    h1 {
+        font-size: 61px;
+        margin: 0;
+    }
+}
+
+.login-separator {
+    width: 150px;
+    height: 4px;
+    margin-top: 16px;
+    margin-bottom: 48px;
+    border-radius: 4px;
+    background-color: #29abe2;
+}
+
+.login-fields {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 422px;
+    gap: 16px;
+}
+
+.login-input {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 50px;
+    padding: 0 20px;
+    border: 1px solid #d1d1d1;
+    border-radius: 10px;
+    box-sizing: border-box;
+
+    &:focus-within {
+        border-color: #29abe2;
+    }
+
+    input {
+        width: 100%;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background-color: transparent;
+        font-size: 20px;
+
+        &::placeholder {
+            color: #d1d1d1;
+        }
+    }
+
+    img {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+    }
+}
+
+.login-error {
+    min-height: 48px;
+    font-size: 14px;
+    color: #ff8190;
+}
+
+.login-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    margin-top: 24px;
+
+    button {
+        min-height: 48px;
+        padding: 10px 24px;
+        border-radius: 8px;
+        font-size: 20px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 125ms, border-color 125ms, color 125ms;
+    }
+}
+
+.login-button {
+    background-color: #2a3647;
+    border: 1px solid #2a3647;
+    color: white;
+
+    &:hover {
+        background-color: #29abe2;
+        border-color: #29abe2;
+    }
+}
+
+.guest-button {
+    background-color: white;
+    border: 1px solid #2a3647;
+    color: #2a3647;
+
+    &:hover {
+        border-color: #29abe2;
+        color: #29abe2;
+    }
+}
+
+.login-demo-notice {
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.5;
+
+    p {
+        margin: 0 0 16px;
+    }
+}
+
+.login-footer {
+    position: absolute;
+    bottom: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    animation: login-animation 1600ms ease-in-out both;
+
+    a {
+        color: #a8a8a8;
+        text-decoration: none;
+
+        &:hover {
+            color: #29abe2;
+        }
+    }
+}
+
+@keyframes logo-animation {
+
+    0%,
+    30% {
+        top: 50%;
+        left: 50%;
+        width: 274px;
+        transform: translate(-50%, -50%);
+    }
+
+    100% {
+        top: 56px;
+        left: 56px;
+        width: 100px;
+        transform: translate(0, 0);
+    }
+}
+
+@keyframes login-animation {
+
+    0%,
+    40% {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    100% {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+@media (max-width: 700px) {
+    .login-page {
+        padding: 120px 24px 80px;
+        animation: background-animation 1600ms ease-in-out both;
+    }
+
+    .login-card {
+        width: 396px;
+        padding: 32px;
+        border-radius: 30px;
+
+        h1 {
+            font-size: 47px;
+        }
+    }
+
+    .login-separator {
+        width: 100px;
+        margin-bottom: 40px;
+    }
+
+    .login-buttons {
+        flex-direction: column;
+        gap: 24px;
+
+        button {
+            width: 180px;
+            font-size: 18px;
+        }
+    }
+
+    .join-logo {
+        top: 32px;
+        left: 32px;
+        width: 64px;
+
+        .logo-dark {
+            animation: dark-logo-animation 1600ms ease-in-out both;
+        }
+
+        .logo-light {
+            display: block;
+            position: absolute;
+            inset: 0;
+            animation: light-logo-animation 1600ms ease-in-out both;
+        }
+    }
+
+    .login-footer {
+        bottom: 24px;
+        gap: 24px;
+    }
+
+    @keyframes logo-animation {
+
+        0%,
+        30% {
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            transform: translate(-50%, -50%);
+        }
+
+        100% {
+            top: 32px;
+            left: 32px;
+            width: 64px;
+            transform: translate(0, 0);
+        }
+    }
+
+    @keyframes background-animation {
+
+        0%,
+        30% {
+            background-color: #2a3647;
+        }
+
+        100% {
+            background-color: #f6f7f8;
+        }
+    }
+
+    @keyframes dark-logo-animation {
+
+        0%,
+        30% {
+            opacity: 0;
+        }
+
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes light-logo-animation {
+
+        0%,
+        30% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0;
+        }
+    }
+}
+
+@media (max-width: 380px) {
+    .login-card {
+        padding: 24px 16px;
+    }
+
+    .login-page {
+        padding-inline: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .login-page,
+    .join-logo,
+    .logo-dark,
+    .logo-light,
+    .login-content,
+    .login-footer {
+        animation: none !important;
+    }
+
+    .join-logo .logo-light {
+        display: none;
+    }
+}

@@ -1,1 +1,48 @@
-<p>login works!</p>
+<main class="login-page">
+    <div class="join-logo">
+        <img class="logo-dark" src="assets/images/join-register.png" alt="Join">
+        <img class="logo-light" src="assets/images/Join.png" alt="">
+    </div>
+
+    <div class="login-content">
+        <form class="login-card">
+            <h1>Log in</h1>
+            <div class="login-separator"></div>
+
+            <div class="login-fields">
+                <div class="login-input">
+                    <input type="email" placeholder="Email" name="email" aria-label="Email" autocomplete="username"
+                        required>
+                    <img src="assets/images/mail.svg" alt="">
+                </div>
+
+                <div class="login-input">
+                    <input type="password" placeholder="Password" name="password" aria-label="Password"
+                        autocomplete="current-password" required>
+                    <img src="assets/images/register_lock.png" alt="">
+                </div>
+
+                <div class="login-error" role="alert"></div>
+            </div>
+
+            <div class="login-buttons">
+                <button type="submit" class="login-button">Log in</button>
+                <button type="button" class="guest-button" (click)="guestLogin()">
+                    Guest Log in
+                </button>
+            </div>
+        </form>
+
+        <!--         <div class="login-demo-notice">
+            <p>JOIN is a portfolio demonstration project. Public registration is intentionally
+                disabled to limit the collection and storage of personal data.</p>
+
+            <p>You can explore JOIN using the Guest Login or the demo credentials provided in your email.</p>
+        </div> -->
+    </div>
+
+    <footer class="login-footer">
+        <a routerLink="/privacy-policy">Privacy Policy</a>
+        <a routerLink="/legal-notice">Legal Notice</a>
+    </footer>
+</main>

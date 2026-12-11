@@ -57,7 +57,7 @@ export class TaskForm {
     this.categoryDropdownOpen.set(false);
   }
 
-  @HostListener('document:click', ['$event'])
+  @HostListener('click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
 

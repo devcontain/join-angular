@@ -1,0 +1,55 @@
+.move-task-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.move-task-modal {
+    display: flex;
+    flex-direction: column;
+    width: 280px;
+    max-width: calc(100% - 32px);
+    padding: 24px 0;
+    border-radius: 20px;
+    background-color: #2a3647;
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+
+    h2 {
+        font-size: 24px;
+        text-align: center;
+        margin: 0 0 24px;
+    }
+}
+
+.move-task-options {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    button {
+        width: 100%;
+        height: 48px;
+        border: none;
+        background-color: transparent;
+        color: #cdcdcd;
+        font-family: inherit;
+        font-size: 16px;
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            background-color: #2a3d59;
+            color: #ffffff;
+        }
+
+        &.active {
+            background-color: #091931;
+            color: #ffffff;
+            cursor: default;
+        }
+    }
+}

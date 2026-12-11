@@ -141,13 +141,27 @@
 
 .move-mobile {
     display: none;
-    justify-content: center;
     align-items: center;
-    height: 27px;
-    background-color: #000000;
-    color: white;
-    border: none;
+    justify-content: center;
+    padding: 4px 12px;
+    border: 1px solid #2a3647;
     border-radius: 8px;
+    background-color: #2a3647;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: #29abe2;
+        border-color: #29abe2;
+    }
+}
+
+@media (max-width: 1500px) {
+    .move-mobile {
+        display: flex;
+    }
 }
 
 .move-mobile:hover {

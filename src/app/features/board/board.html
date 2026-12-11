@@ -36,7 +36,8 @@
                 [cdkDropListOrientation]="isHorizontal() ? 'horizontal' : 'vertical'">
 
                 @for (task of filteredtodo(); track task.id) {
-                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)" />
+                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
+                    (move)="openMoveTask($event)" />
                 } @empty {
                 <div class="empty-task-place">No tasks To do</div>
                 }
@@ -61,7 +62,8 @@
                 [cdkDropListOrientation]="isHorizontal() ? 'horizontal' : 'vertical'">
 
                 @for (task of filteredinprogress(); track task.id) {
-                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)" />
+                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
+                    (move)="openMoveTask($event)" />
                 } @empty {
                 <div class="empty-task-place">No tasks In progress</div>
                 }
@@ -86,7 +88,8 @@
                 [cdkDropListOrientation]="isHorizontal() ? 'horizontal' : 'vertical'">
 
                 @for (task of filteredawaitfeedback(); track task.id) {
-                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)" />
+                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
+                    (move)="openMoveTask($event)" />
                 } @empty {
                 <div class="empty-task-place">No tasks Await feedback</div>
                 }
@@ -109,7 +112,8 @@
                 [cdkDropListOrientation]="isHorizontal() ? 'horizontal' : 'vertical'">
 
                 @for (task of filtereddone(); track task.id) {
-                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)" />
+                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
+                    (move)="openMoveTask($event)" />
                 } @empty {
                 <div class="empty-task-place">No tasks Done</div>
                 }
@@ -135,4 +139,8 @@
         <app-task-form [status]="status" [isModal]="true" (closed)="closeAddTask()" />
     </div>
 </div>
+}
+
+@if (selectedMoveTask(); as task) {
+<app-move-task-modal [currentStatus]="getTaskStatus(task)" (moved)="moveTask($event)" (closed)="closeMoveTask()" />
 }

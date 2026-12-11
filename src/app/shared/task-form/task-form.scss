@@ -184,7 +184,7 @@ textarea::placeholder {
 
 .add-task-assigned-to {
     position: relative;
-    z-index: 30;
+    z-index: 50;
 
     input::placeholder {
         color: black;
@@ -192,6 +192,25 @@ textarea::placeholder {
 
     .drop-down {
         z-index: 2;
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+
+        &::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: #a8a8a8;
+            border-radius: 10px;
+        }
+
+        &::-webkit-scrollbar-button {
+            display: none;
+        }
     }
 }
 
@@ -648,11 +667,22 @@ input[type='date']::-webkit-calendar-picker-indicator {
     }
 
     .input-wrapper .input-box {
-        width: min(340px, 100%);
+        width: 100%;
     }
 
-    .drop-down .profile-fullname {
-        font-size: 16px;
+    .contact-list-entry {
+        padding: 12px 8px;
+        gap: 8px;
+
+        .profile-info-box {
+            font-size: 16px;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        >img {
+            flex-shrink: 0;
+        }
     }
 
     .add-task-prio .prio-buttons label {
@@ -683,7 +713,7 @@ input[type='date']::-webkit-calendar-picker-indicator {
     }
 
     .input-wrapper .input-box {
-        width: min(290px, 100%);
+        width: 100%;
     }
 
     .styled-input,
@@ -707,9 +737,38 @@ input[type='date']::-webkit-calendar-picker-indicator {
 
     .bottom-section {
         justify-content: flex-end;
+        width: 100%;
+
+        .bottom-buttons {
+            width: 100%;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        button {
+            height: 48px;
+            padding: 0 12px;
+            gap: 6px;
+            min-width: 0;
+
+            img {
+                width: 16px;
+                height: 16px;
+                object-fit: contain;
+            }
+        }
+
+        .white-button,
+        .blue-button {
+            font-size: 16px;
+        }
     }
 
-    .bottom-section .blue-button {
-        font-size: 16px;
+    .styled-input {
+        padding: 1px 12px;
+    }
+
+    .input-wrapper .input-with-button-wrapper {
+        padding-right: 8px;
     }
 }

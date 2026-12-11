@@ -1,0 +1,17 @@
+<div class="move-task-overlay" (click)="close()">
+    <div class="move-task-modal" role="dialog" aria-modal="true" aria-label="Move task to"
+        (click)="$event.stopPropagation()">
+
+        <h2>Move task to</h2>
+
+        <div class="move-task-options">
+            @for (status of statuses; track status.value) {
+            <button type="button" [class.active]="currentStatus() === status.value"
+                [disabled]="currentStatus() === status.value" (click)="moveTask(status.value)">
+                {{ status.label }}
+            </button>
+            }
+        </div>
+
+    </div>
+</div>

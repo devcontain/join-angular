@@ -10,9 +10,10 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { CdkScrollable } from '@angular/cdk/scrolling';
 import { TaskForm } from '../../shared/task-form/task-form';
+import { MoveTaskModal } from './move-task-modal/move-task-modal';
 
 @Component({
-  imports: [CdkDropList, TaskCard, CdkDropListGroup, TaskModal, CdkScrollable, CdkDrag, TaskForm],
+  imports: [CdkDropList, TaskCard, CdkDropListGroup, TaskModal, CdkScrollable, CdkDrag, TaskForm, MoveTaskModal],
   selector: 'app-board',
   styleUrl: './board.scss',
   templateUrl: './board.html',
@@ -20,6 +21,7 @@ import { TaskForm } from '../../shared/task-form/task-form';
 export class Board {
   readonly taskservice = inject(Task);
   readonly selectedTask = signal<TaskModel | null>(null);
+  readonly selectedMoveTask = signal<TaskModel | null>(null);
   readonly newTaskStatus = signal<TaskStatus | null>(null);
   private readonly breakpointObserver = inject(BreakpointObserver);
 
@@ -151,5 +153,47 @@ export class Board {
 
   closeAddTask(): void {
     this.newTaskStatus.set(null);
+  }
+
+  openMoveTask(task: TaskModel): void {
+    this.selectedMoveTask.set(task);
+  }
+
+  closeMoveTask(): void {
+    this.selectedMoveTask.set(null);
+  }
+
+  getTaskStatus(task: TaskModel): TaskStatus {
+    if (this.taskservice.tasksinprogress().some(item => item.id === task.id)) {
+      return 'tasksinprogress';
+    }
+
+    if (this.taskservice.awaitingfeedback().some(item => item.id === task.id)) {
+      return 'awaitingfeedback';
+    }
+
+    if (this.taskservice.done().some(item => item.id === task.id)) {
+      return 'done';
+    }
+
+    return 'todo';
+  }
+
+  moveTask(status: TaskStatus): void {
+    const task = this.selectedMoveTask();
+
+    if (!task) return;
+
+    const currentStatus = this.getTaskStatus(task);
+
+    if (currentStatus === status) return;
+
+    this.taskservice[currentStatus].update(tasks =>
+      tasks.filter(item => item.id !== task.id)
+    );
+
+    this.taskservice[status].update(tasks => [...tasks, task]);
+
+    this.closeMoveTask();
   }
 }

@@ -59,14 +59,32 @@
     }
 }
 
-/* @media only screen and (max-width: 1300px) {
-    .menu {
-        span {
-            margin-left: 248px;
+.language-switcher {
+    .language-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        padding: 8px;
+        background-color: transparent;
+        border: none;
+        color: #2A3647;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+
+        img {
+            width: 24px;
+            height: 24px;
+            margin: 0;
+        }
+
+        &:hover {
+            color: #29ABE2;
         }
     }
 }
- */
+
 @media only screen and (max-width: 1030px) {
     .menu {
         img {

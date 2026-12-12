@@ -11,6 +11,7 @@ import { map } from 'rxjs';
 import { CdkScrollable } from '@angular/cdk/scrolling';
 import { TaskForm } from '../../shared/task-form/task-form';
 import { MoveTaskModal } from './move-task-modal/move-task-modal';
+import { LanguageService } from '../../core/services/language-service';
 
 @Component({
   imports: [CdkDropList, TaskCard, CdkDropListGroup, TaskModal, CdkScrollable, CdkDrag, TaskForm, MoveTaskModal],
@@ -24,6 +25,7 @@ export class Board {
   readonly selectedMoveTask = signal<TaskModel | null>(null);
   readonly newTaskStatus = signal<TaskStatus | null>(null);
   private readonly breakpointObserver = inject(BreakpointObserver);
+  readonly languageService = inject(LanguageService);
 
   search = signal('');
 

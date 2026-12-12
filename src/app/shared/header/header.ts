@@ -3,6 +3,7 @@ import { Router, RouterLink, NavigationEnd, NavigationCancel, NavigationError } 
 import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Menu } from '../menu';
+import { LanguageService } from '../../core/services/language-service';
 
 @Component({
   imports: [RouterLink],
@@ -13,6 +14,8 @@ import { Menu } from '../menu';
 export class Header {
   readonly menu = inject(Menu);
   readonly userInitials = signal('G');
+
+  readonly languageService = inject(LanguageService);
 
   private readonly router = inject(Router);
 
@@ -46,5 +49,11 @@ export class Header {
         console.error('Navigation fehlgeschlagen:', event.error);
       }
     });
+  }
+
+  toggleLanguage(): void {
+    this.languageService.setLanguage(
+      this.languageService.currentLanguage() === 'en' ? 'de' : 'en'
+    );
   }
 }

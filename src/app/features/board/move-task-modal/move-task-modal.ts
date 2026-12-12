@@ -1,5 +1,6 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, inject } from '@angular/core';
 import { TaskStatus } from '../../../core/services/task-service';
+import { LanguageService } from '../../../core/services/language-service';
 
 @Component({
   imports: [],
@@ -11,6 +12,7 @@ export class MoveTaskModal {
   readonly currentStatus = input.required<TaskStatus>();
   readonly moved = output<TaskStatus>();
   readonly closed = output<void>();
+  readonly languageService = inject(LanguageService);
 
   readonly statuses: { value: TaskStatus; label: string }[] = [
     { value: 'todo', label: 'To do' },

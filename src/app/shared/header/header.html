@@ -1,15 +1,23 @@
 <header class="menu">
     <img src="/assets/images/join-register.png" class="menu-joinlogo-handy" alt="Join Logo">
 
-    <span>Kanban Project Management Tool</span>
+    <span>{{ languageService.texts().header.title }}</span>
 
     <div class="menu-images">
         <a routerLink="/help" class="menu-help-img">
-            <img src="/assets/images/help_icon.png" alt="Help">
+            <img src="/assets/images/help_icon.png" [alt]="languageService.texts().header.help">
         </a>
 
+        <div class="language-switcher">
+            <button type="button" class="language-button" aria-label="Language / Sprache" (click)="toggleLanguage()">
+
+                <img src="/assets/images/globe.svg" alt="">
+                <div>{{ languageService.currentLanguage().toUpperCase() }}</div>
+            </button>
+        </div>
+
         <button type="button" class="menu-user" aria-label="Benutzermenü öffnen" [attr.aria-expanded]="menu.menuOpen()"
-            (click)="menu.toggleMenu()">
+            (click)="menu.toggleMenu()" [attr.aria-label]="languageService.texts().header.userMenu">
             {{ userInitials() }}
         </button>
 

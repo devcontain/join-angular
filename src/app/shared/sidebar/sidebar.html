@@ -2,20 +2,20 @@
     <img src="/assets/images/Join.png" class="menu-joinlogo">
     <div class="sec-menu-flex">
         <a routerLink="/summary" routerLinkActive="active" class="sec-menu-board sec-menu-board-summary"><img
-                src="/assets/images/summary_icon.png"><span>Summary</span></a>
+                src="/assets/images/summary_icon.png"><span>{{ languageService.texts().sidebar.summary }}</span></a>
         <a routerLink="/add-task" routerLinkActive="active" class="sec-menu-board sec-menu-board-task"><img
-                src="/assets/images/add_task_icon.png"><span>Add Task</span></a>
+                src="/assets/images/add_task_icon.png"><span>{{ languageService.texts().sidebar.addTask }}</span></a>
         <a routerLink="/board" routerLinkActive="active" class="sec-menu-board sec-menu-board-board"><img
-                src="/assets/images/board_icon.png"><span>Board</span></a>
+                src="/assets/images/board_icon.png"><span>{{ languageService.texts().sidebar.board }}</span></a>
         <a routerLink="/contacts" routerLinkActive="active" class="sec-menu-board sec-menu-board-contacts"><img
-                src="/assets/images/contacts_icon.png"><span>Contacts</span></a>
+                src="/assets/images/contacts_icon.png"><span>{{ languageService.texts().sidebar.contacts }}</span></a>
     </div>
     <div class="sec-menu-flex-police">
         <a routerLink="/privacy-policy" routerLinkActive="active" class="sec-menu-board-policy">
-            <p>Privacy Policy</p>
+            <p>{{ languageService.texts().sidebar.privacyPolicy }}</p>
         </a>
         <a routerLink="legal-notice" routerLinkActive="active" class="sec-menu-board-legal-notice">
-            <p>Legal notice</p>
+            <p>{{ languageService.texts().sidebar.legalNotice }}</p>
         </a>
     </div>
 </div>

@@ -8,6 +8,7 @@ import { Contact as ContactModel } from '../../models/task-models';
 import { Task as TaskModel } from '../../models/task-models';
 import { Task as TaskService, TaskStatus } from '../../core/services/task-service';
 import { Router } from '@angular/router';
+import { LanguageService } from '../../core/services/language-service';
 
 @Component({
   imports: [FormsModule],
@@ -18,6 +19,7 @@ import { Router } from '@angular/router';
 export class TaskForm {
   readonly taskService = inject(TaskService);
   private readonly router = inject(Router);
+  readonly languageService = inject(LanguageService);
 
   readonly title = signal('');
   readonly description = signal('');

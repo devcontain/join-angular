@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LanguageService } from '../../core/services/language-service';
 
 @Component({
   imports: [RouterLink],
@@ -7,4 +8,6 @@ import { RouterLink } from '@angular/router';
   styleUrl: './privacy-policy.scss',
   templateUrl: './privacy-policy.html',
 })
-export class PrivacyPolicy {}
+export class PrivacyPolicy {
+  readonly languageService = inject(LanguageService);
+}

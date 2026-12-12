@@ -1,24 +1,27 @@
 <main class="board">
     <section class="board-head">
         <div class="place-bord-header-botton">
-            <h1 class="board">Board</h1>
-            <button type="button" class="add-task-new-button" aria-label="Add task" (click)="openAddTask()"></button>
+            <h1 class="board">{{ languageService.texts().board.title }}</h1>
+            <button type="button" class="add-task-new-button" [attr.aria-label]="languageService.texts().board.addTask"
+                (click)="openAddTask()"></button>
         </div>
 
         <div class="place-search-task">
             <form class="search-task-tag" role="search" (submit)="$event.preventDefault()">
-                <input id="search_input" class="search-task-in" type="search" placeholder="Search..."
-                    aria-label="Search tasks" #searchinput (input)="search.set(searchinput.value)" />
+                <input id="search_input" class="search-task-in" type="search"
+                    [placeholder]="languageService.texts().board.searchPlaceholder"
+                    [attr.aria-label]="languageService.texts().board.searchTasks" #searchinput
+                    (input)="search.set(searchinput.value)" />
 
                 <div class="search-task-separator" aria-hidden="true"></div>
 
                 <button class="search-task-button" type="submit">
-                    Search
+                    {{ languageService.texts().board.search }}
                 </button>
             </form>
 
             <button type="button" class="add-task-button" (click)="openAddTask()">
-                Add task +
+                {{ languageService.texts().board.addTask }} +
             </button>
         </div>
     </section>
@@ -26,8 +29,11 @@
     <section class="board-body-task" cdkDropListGroup>
         <div class="single-task-head">
             <div class="place-bord-buttons">
-                <h2 class="single-task-header">To do</h2>
-                <button type="button" class="style-task-button" aria-label="Add task to To do"
+                <h2 class="single-task-header">
+                    {{ languageService.texts().status.todo }}
+                </h2>
+                <button type="button" class="style-task-button"
+                    [attr.aria-label]="languageService.texts().board.addTaskTodo"
                     (click)="openAddTask('todo')"></button>
             </div>
 
@@ -39,7 +45,9 @@
                 <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
                     (move)="openMoveTask($event)" />
                 } @empty {
-                <div class="empty-task-place">No tasks To do</div>
+                <div class="empty-task-place">
+                    {{ languageService.texts().board.noTasksTodo }}
+                </div>
                 }
 
                 <div class="task-drop-zone" aria-hidden="true"></div>
@@ -52,8 +60,11 @@
 
         <div id="in_progress_head" class="single-task-head">
             <div class="place-bord-buttons">
-                <h2 class="single-task-header">In progress</h2>
-                <button type="button" class="style-task-button" aria-label="Add task to In progress"
+                <h2 class="single-task-header">
+                    {{ languageService.texts().status.inProgress }}
+                </h2>
+                <button type="button" class="style-task-button"
+                    [attr.aria-label]="languageService.texts().board.addTaskInProgress"
                     (click)="openAddTask('tasksinprogress')"></button>
             </div>
 
@@ -65,7 +76,9 @@
                 <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
                     (move)="openMoveTask($event)" />
                 } @empty {
-                <div class="empty-task-place">No tasks In progress</div>
+                <div class="empty-task-place">
+                    {{ languageService.texts().board.noTasksInProgress }}
+                </div>
                 }
 
                 <div class="task-drop-zone" aria-hidden="true"></div>
@@ -78,8 +91,11 @@
 
         <div id="await_feedback_head" class="single-task-head">
             <div class="place-bord-buttons">
-                <h2 class="single-task-header">Await feedback</h2>
-                <button type="button" class="style-task-button" aria-label="Add task to Await feedback"
+                <h2 class="single-task-header">
+                    {{ languageService.texts().status.awaitFeedback }}
+                </h2>
+                <button type="button" class="style-task-button"
+                    [attr.aria-label]="languageService.texts().board.addTaskAwaitFeedback"
                     (click)="openAddTask('awaitingfeedback')"></button>
             </div>
 
@@ -91,7 +107,9 @@
                 <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
                     (move)="openMoveTask($event)" />
                 } @empty {
-                <div class="empty-task-place">No tasks Await feedback</div>
+                <div class="empty-task-place">
+                    {{ languageService.texts().board.noTasksAwaitFeedback }}
+                </div>
                 }
 
                 <div class="task-drop-zone" aria-hidden="true"></div>
@@ -104,7 +122,9 @@
 
         <div id="done_head" class="single-task-head">
             <div class="place-bord-buttons">
-                <h2 class="single-task-header">Done</h2>
+                <h2 class="single-task-header">
+                    {{ languageService.texts().status.done }}
+                </h2>
             </div>
 
             <div class="single-task" id="done_place" cdkDropList cdkScrollable [cdkDropListData]="taskservice.done()"
@@ -115,7 +135,9 @@
                 <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
                     (move)="openMoveTask($event)" />
                 } @empty {
-                <div class="empty-task-place">No tasks Done</div>
+                <div class="empty-task-place">
+                    {{ languageService.texts().board.noTasksDone }}
+                </div>
                 }
 
             </div>

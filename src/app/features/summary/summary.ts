@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Task } from '../../core/services/task-service';
 import { RouterLink } from '@angular/router';
-
+import { LanguageService } from '../../core/services/language-service';
 
 @Component({
   imports: [RouterLink],
@@ -11,6 +11,7 @@ import { RouterLink } from '@angular/router';
 })
 export class Summary {
   readonly taskservice = inject(Task);
+  readonly languageService = inject(LanguageService);
 
   readonly greeting = this.getGreeting();
   readonly todocount = computed(() => this.taskservice.todo().length);

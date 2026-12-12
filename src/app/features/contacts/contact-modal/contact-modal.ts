@@ -1,5 +1,6 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, inject } from '@angular/core';
 import { Contact as ContactModel } from '../../../models/contact-models';
+import { LanguageService } from '../../../core/services/language-service';
 
 @Component({
   imports: [],
@@ -14,6 +15,8 @@ export class ContactModal {
   readonly close = output<void>();
   readonly delete = output<ContactModel>();
   readonly save = output<ContactModel>();
+
+  readonly languageService = inject(LanguageService);
 
   closeModal(): void {
     this.close.emit();
@@ -32,7 +35,7 @@ export class ContactModal {
 
     if (!firstname || !lastname.length || !email.trim() || !phone.trim()) return;
 
-    const contact = this.contact();
+    const contact = this.isCreating() ? null : this.contact();
 
     this.save.emit({
       id: contact?.id ?? Date.now(),

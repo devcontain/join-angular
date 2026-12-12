@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { LanguageService } from '../../core/services/language-service';
 
 @Component({
   imports: [RouterLink],
@@ -9,6 +10,7 @@ import { Router, RouterLink } from '@angular/router';
 })
 export class Login {
   private readonly router = inject(Router);
+  readonly languageService = inject(LanguageService);
 
   guestLogin(): void {
     this.router.navigate(['/summary']);

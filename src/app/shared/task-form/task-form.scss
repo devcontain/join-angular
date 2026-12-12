@@ -367,18 +367,8 @@ input[type='date']::-webkit-calendar-picker-indicator {
 
 .task-added-notification {
     position: fixed;
-    bottom: 58%;
-    left: 30%;
-    width: 326px;
-    height: 74px;
-    color: var(--color-surface);
-    background-color: var(--color-primary);
-    border-radius: var(--radius-lg);
-    display: flex;
     justify-content: space-between;
-    align-items: center;
     z-index: 40;
-    animation: notification-display 0.9s;
 
     span {
         margin-left: 30px;

@@ -64,7 +64,35 @@ h3 {
     background-color: var(--color-text);
     color: var(--color-surface);
     font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-normal);
     border: 2px solid var(--color-surface);
     box-sizing: border-box;
     border-radius: var(--radius-circle);
+}
+
+.success-notification {
+    bottom: 58%;
+    left: 30%;
+    width: 326px;
+    height: 74px;
+    align-items: center;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-size: var(--font-size-md);
+}
+
+.notification-display {
+    display: flex !important;
+    animation: notification-display 0.9s;
+}
+
+@keyframes notification-display {
+    from {
+        bottom: 0;
+    }
+
+    to {
+        bottom: 58%;
+    }
 }

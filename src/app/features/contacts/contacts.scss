@@ -34,8 +34,6 @@ main.contacts {
 }
 
 .add-contact-button-box,
-.contact-avatar,
-.go-back-button,
 #contact-added-notification {
     justify-content: center;
 }
@@ -46,11 +44,9 @@ main.contacts {
     padding: 22.5px 0;
 
     .blue-button {
-        display: flex;
         gap: var(--spacing-md);
         width: 352px;
         padding: 0;
-        transition: background-color var(--transition-fast);
 
         span {
             font-weight: var(--font-weight-bold);
@@ -76,12 +72,8 @@ main.contacts {
 
 .contact-separator,
 .contact-card,
-.contact-avatar,
 .contact-detail-head,
-.go-back-button,
 .contact-detail-profile,
-.profile-buttons,
-.profile-buttons button,
 .contact-detail-box>h3 {
     display: flex;
     align-items: center;
@@ -121,17 +113,6 @@ main.contacts {
             background-color: var(--color-active);
         }
     }
-}
-
-.contact-avatar {
-    flex-shrink: 0;
-    width: var(--avatar-size);
-    height: var(--avatar-size);
-    border: 2px solid var(--color-surface);
-    border-radius: var(--radius-circle);
-    color: var(--color-surface);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-normal);
 }
 
 .contact-info {
@@ -197,21 +178,13 @@ main.contacts {
 }
 
 .go-back-button {
+    display: none;
     width: 32px;
     height: 32px;
     margin-top: 19px;
-    padding: 0;
-    border: none;
-    border-radius: var(--radius-circle);
-    background-color: transparent;
-    cursor: pointer;
 
     img {
         filter: invert(56%) sepia(81%) saturate(1182%) hue-rotate(165deg) brightness(94%) contrast(87%);
-    }
-
-    &:hover {
-        background-color: var(--color-hover);
     }
 }
 
@@ -251,26 +224,33 @@ main.contacts {
 }
 
 .profile-buttons {
+    display: flex;
+    align-items: center;
     gap: var(--spacing-md);
     margin-top: var(--spacing-sm);
 
     button {
-        gap: var(--spacing-sm);
         padding: 0;
-        border: none;
-        background: transparent;
-        font-size: var(--font-size-base);
-        cursor: pointer;
+    }
+}
 
-        img {
-            width: 24px;
-            height: 24px;
-            color: var(--color-secondary);
-        }
+.profile-buttons button,
+.mobile-contact-menu button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    border: none;
+    background: transparent;
+    font-size: var(--font-size-base);
+    cursor: pointer;
 
-        &:hover {
-            color: var(--color-secondary);
-        }
+    img {
+        width: 24px;
+        height: 24px;
+    }
+
+    &:hover {
+        color: var(--color-secondary);
     }
 }
 
@@ -305,16 +285,7 @@ main.contacts {
 
 #contact-added-notification {
     position: absolute;
-    bottom: 58%;
-    left: 30%;
     display: none;
-    align-items: center;
-    width: 326px;
-    height: 74px;
-    border-radius: var(--radius-lg);
-    background-color: var(--color-primary);
-    color: var(--color-surface);
-    font-size: var(--font-size-md);
     z-index: 500;
 }
 
@@ -378,7 +349,7 @@ main.contacts {
 
 @media (max-width: 1030px) {
     main.contacts {
-        height: calc(100vh - 166px);
+        height: calc(100dvh - var(--header-height) - var(--bottom-nav-height));
     }
 }
 
@@ -386,6 +357,10 @@ main.contacts {
     .contact-list-box {
         flex: 1 1 auto;
         width: 100%;
+
+        &.mobile-hidden {
+            display: none;
+        }
     }
 
     .contact-detail {
@@ -395,25 +370,43 @@ main.contacts {
             display: flex;
             flex-direction: column;
             width: 100%;
+            box-sizing: border-box;
+            overflow-y: auto;
         }
     }
 
     .go-back-button {
+        display: flex;
+        flex-shrink: 0;
         margin-right: var(--spacing-md);
     }
 
-    .open-menu-button-box:not(.dnone) {
+    .profile-buttons {
+        display: none;
+    }
+
+    .open-menu-button-box {
         position: fixed;
         right: var(--spacing-md);
-        bottom: 112px;
+        bottom: calc(var(--bottom-nav-height) + var(--spacing-xl));
         display: block;
-        width: var(--button-height);
-        height: var(--button-height);
         z-index: 10;
+    }
 
-        img {
-            width: 32px;
-            height: 32px;
+    .mobile-contact-menu {
+        display: flex;
+        flex-direction: column;
+        padding: var(--spacing-sm);
+        background-color: var(--color-surface);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 var(--radius-lg);
+        box-shadow: var(--shadow-floating);
+
+        button {
+            padding: var(--spacing-sm);
+
+            &:hover {
+                background-color: var(--color-hover);
+            }
         }
     }
 }
@@ -422,7 +415,7 @@ main.contacts {
     .add-contact-button-box {
         position: fixed;
         right: var(--spacing-md);
-        bottom: 112px;
+        bottom: calc(var(--bottom-nav-height) + var(--spacing-xl));
         width: var(--button-height);
         height: var(--button-height);
         padding: 0;
@@ -489,8 +482,7 @@ main.contacts {
     }
 
     .contact-detail-profile {
-        flex-direction: column;
-        align-items: flex-start;
+        gap: var(--spacing-sm);
         margin-bottom: var(--spacing-md);
     }
 

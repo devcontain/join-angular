@@ -1,22 +1,25 @@
 <main class="contacts">
-    <div class="contact-list-box">
+    <div class="contact-list-box" [class.mobile-hidden]="mobileDetailOpen()">
         <div class="add-contact-button-box">
             <button class="blue-button" type="button" (click)="openAddContactModal()">
                 <span>{{ languageService.texts().contacts.add }}</span>
                 <img src="assets/images/person_add.svg" alt="" />
             </button>
         </div>
+
         <div id="contact-list">
             @for (contact of contactService.sortedContacts(); track $index) {
             @if ($first || contact.firstname.charAt(0).toUpperCase() !== contactService.sortedContacts()[$index -
             1].firstname.charAt(0).toUpperCase()) {
             <div class="contact-separator">{{ contact.firstname.charAt(0).toUpperCase() }}</div>
             }
+
             <button type="button" class="contact-card" [class.selected]="selectedContact() === contact"
-                (click)="selectContact(contact)">
-                <div class="contact-avatar" [style.background-color]="contact.color">
+                (click)="selectContact(contact); mobileDetailOpen.set(true); mobileMenuOpen.set(false)">
+                <div class="contact-avatar profile-badge" [style.background-color]="contact.color">
                     {{ contact.firstname.charAt(0) }}{{ contact.lastname.charAt(0) }}
                 </div>
+
                 <div class="contact-info">
                     <span class="profile-fullname">{{ contact.firstname }} {{ contact.lastname }}</span>
                     <span class="contact-email">{{ contact.email }}</span>
@@ -25,57 +28,92 @@
             }
         </div>
     </div>
-    <div class="contact-detail">
+
+    <div class="contact-detail" [class.mobile-contact-detail]="mobileDetailOpen()">
         <div class="contact-detail-head-wrapper">
             <div class="contact-detail-head">
                 <h1>{{ languageService.texts().contacts.title }}</h1>
                 <div class="seperator-vertical-blue"></div>
-                <div><span>{{ languageService.texts().contacts.subtitleFirst }} <br> {{
-                        languageService.texts().contacts.subtitleSecond }}</span></div>
+
+                <div>
+                    <span>
+                        {{ languageService.texts().contacts.subtitleFirst }} <br>
+                        {{ languageService.texts().contacts.subtitleSecond }}
+                    </span>
+                </div>
+
                 <div class="seperator-horizontal-blue"></div>
             </div>
-            <button type="button" class="go-back-button dnone"
-                [attr.aria-label]="languageService.texts().contacts.back">
+
+            <button type="button" class="go-back-button icon-button"
+                [attr.aria-label]="languageService.texts().contacts.back" (click)="closeMobileDetail()">
                 <img src="assets/images/arrow_left.svg" alt="" />
             </button>
         </div>
+
         <div class="contact-detail-box" id="contact-detail-box">
             @if (selectedContact(); as contact) {
             <div class="contact-detail-profile">
-                <div class="contact-avatar" [style.background-color]="contact.color">
+                <div class="contact-avatar profile-badge" [style.background-color]="contact.color">
                     {{ contact.firstname.charAt(0) }}{{ contact.lastname.charAt(0) }}
                 </div>
+
                 <div class="contact-detail-name">
                     <h2>{{ contact.firstname }} {{ contact.lastname }}</h2>
+
                     <div class="profile-buttons">
                         <button type="button" (click)="$event.stopPropagation(); openContactModal()">
-                            <img src="assets/images/edit.svg" alt="" /><span>{{ languageService.texts().contacts.edit
-                                }}</span>
+                            <img src="assets/images/edit.svg" alt="" />
+                            <span>{{ languageService.texts().contacts.edit }}</span>
                         </button>
+
                         <button type="button" (click)="deleteContact(contact)">
-                            <img src="assets/images/delete.svg" alt="" /><span>{{
-                                languageService.texts().contacts.delete }}</span>
+                            <img src="assets/images/delete.svg" alt="" />
+                            <span>{{ languageService.texts().contacts.delete }}</span>
                         </button>
                     </div>
                 </div>
             </div>
+
             <h3>{{ languageService.texts().contacts.information }}</h3>
+
             <div class="contact-detail-information">
                 <strong>{{ languageService.texts().contacts.email }}</strong>
                 <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+
                 <strong>{{ languageService.texts().contacts.phone }}</strong>
                 <a [href]="'tel:' + contact.phone">{{ contact.phone }}</a>
+            </div>
+
+            <div class="open-menu-button-box" appClickOutside (outsideClick)="mobileMenuOpen.set(false)">
+                @if (mobileMenuOpen()) {
+                <div class="mobile-contact-menu">
+                    <button type="button" (click)="mobileMenuOpen.set(false); openContactModal()">
+                        <img src="assets/images/edit.svg" alt="" />
+                        <span>{{ languageService.texts().contacts.edit }}</span>
+                    </button>
+
+                    <button type="button" (click)="closeMobileDetail(); deleteContact(contact)">
+                        <img src="assets/images/delete.svg" alt="" />
+                        <span>{{ languageService.texts().contacts.delete }}</span>
+                    </button>
+                </div>
+                } @else {
+                <button class="floating-button" type="button"
+                    [attr.aria-label]="languageService.texts().contacts.options" (click)="mobileMenuOpen.set(true)">
+                    <img src="assets/images/more_vert.svg" alt="" />
+                </button>
+                }
             </div>
             }
         </div>
     </div>
-    <div class="open-menu-button-box dnone">
-        <button class="floating-button" type="button" [attr.aria-label]="languageService.texts().contacts.options">
-            <img src="assets/images/more_vert.svg" alt="" />
-        </button>
+
+    <div id="contact-added-notification" class="success-notification">
+        <span>{{ languageService.texts().contacts.created }}</span>
     </div>
-    <div id="contact-added-notification"><span>{{ languageService.texts().contacts.created }}</span></div>
 </main>
+
 @if (contactModalOpen()) {
 <app-contact-modal [contact]="isCreatingContact() ? null : selectedContact()" [isCreating]="isCreatingContact()"
     (close)="closeContactModal()" (delete)="deleteContact($event)" (save)="saveContact($event)" />

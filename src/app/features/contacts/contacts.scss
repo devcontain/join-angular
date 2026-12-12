@@ -21,10 +21,15 @@ main.contacts {
     font-size: 20px;
 }
 
-.contact-list-box {
+.contact-list-box,
+.contact-info,
+.contact-detail-information {
     display: flex;
-    flex: 0 0 456px;
     flex-direction: column;
+}
+
+.contact-list-box {
+    flex: 0 0 456px;
     width: 456px;
     height: 100%;
     min-height: 0;
@@ -32,15 +37,21 @@ main.contacts {
     box-shadow: 4px 0 6px rgba(0, 0, 0, 0.08);
 }
 
+.add-contact-button-box,
+.add-contact-button-box button,
+.contact-avatar,
+.go-back-button,
+#contact-added-notification {
+    justify-content: center;
+}
+
 .add-contact-button-box {
     display: flex;
-    justify-content: center;
     flex-shrink: 0;
     padding: 22.5px 0;
 
     button {
         display: flex;
-        justify-content: center;
         align-items: center;
         gap: 16px;
         width: 352px;
@@ -81,9 +92,20 @@ main.contacts {
     overflow-y: auto;
 }
 
-.contact-separator {
+.contact-separator,
+.contact-card,
+.contact-avatar,
+.contact-detail-head,
+.go-back-button,
+.contact-detail-profile,
+.profile-buttons,
+.profile-buttons button,
+.contact-detail-box>h3 {
     display: flex;
     align-items: center;
+}
+
+.contact-separator {
     height: 58px;
     margin: 0 52px 8px;
     padding-left: 36px;
@@ -93,8 +115,6 @@ main.contacts {
 }
 
 .contact-card {
-    display: flex;
-    align-items: center;
     gap: 35px;
     width: calc(100% - 104px);
     min-height: 78px;
@@ -122,9 +142,6 @@ main.contacts {
 }
 
 .contact-avatar {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     flex-shrink: 0;
     width: 42px;
     height: 42px;
@@ -136,23 +153,24 @@ main.contacts {
 }
 
 .contact-info {
-    display: flex;
-    flex-direction: column;
     gap: 5px;
     min-width: 0;
+}
+
+.profile-fullname,
+.contact-email {
+    overflow-wrap: anywhere;
 }
 
 .profile-fullname {
     color: inherit;
     font-size: 20px;
     font-weight: 400;
-    overflow-wrap: anywhere;
 }
 
 .contact-email {
     color: #007cee;
     font-size: 16px;
-    overflow-wrap: anywhere;
 }
 
 .contact-detail {
@@ -166,8 +184,6 @@ main.contacts {
 }
 
 .contact-detail-head {
-    display: flex;
-    align-items: center;
     font-size: 27px;
 
     h1 {
@@ -183,13 +199,17 @@ main.contacts {
     }
 }
 
+.seperator-vertical-blue,
+.seperator-horizontal-blue {
+    border-radius: 6px;
+    background-color: #29abe2;
+}
+
 .seperator-vertical-blue {
     flex: 0 0 3px;
     width: 3px;
     height: 59px;
     margin: 0 30px;
-    border-radius: 6px;
-    background-color: #29abe2;
 }
 
 .seperator-horizontal-blue {
@@ -197,9 +217,6 @@ main.contacts {
 }
 
 .go-back-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     width: 32px;
     height: 32px;
     margin-top: 19px;
@@ -222,11 +239,16 @@ main.contacts {
     min-width: 0;
     margin-top: 32px;
     color: #000;
+
+    >h3 {
+        min-height: 74px;
+        margin: 0;
+        font-size: 20px;
+        font-weight: 400;
+    }
 }
 
 .contact-detail-profile {
-    display: flex;
-    align-items: center;
     gap: 54px;
     margin-bottom: 24px;
 
@@ -252,14 +274,10 @@ main.contacts {
 }
 
 .profile-buttons {
-    display: flex;
-    align-items: center;
     gap: 16px;
     margin-top: 8px;
 
     button {
-        display: flex;
-        align-items: center;
         gap: 8px;
         padding: 0;
         border: none;
@@ -277,24 +295,9 @@ main.contacts {
             color: #29abe2;
         }
     }
-
-    button:hover {
-        color: #29abe2;
-    }
-}
-
-.contact-detail-box>h3 {
-    display: flex;
-    align-items: center;
-    min-height: 74px;
-    margin: 0;
-    font-size: 20px;
-    font-weight: 400;
 }
 
 .contact-detail-information {
-    display: flex;
-    flex-direction: column;
     align-items: flex-start;
     gap: 15px;
     font-size: 16px;
@@ -328,7 +331,6 @@ main.contacts {
     bottom: 58%;
     left: 30%;
     display: none;
-    justify-content: center;
     align-items: center;
     width: 326px;
     height: 74px;
@@ -391,8 +393,6 @@ main.contacts {
         width: 90px;
         height: 3px;
         margin: 8px 0;
-        border-radius: 6px;
-        background-color: #29abe2;
     }
 
     .contact-detail-profile {
@@ -419,24 +419,19 @@ main.contacts {
 }
 
 @media (max-width: 850px) {
-    main.contacts {
-        width: 100%;
-    }
-
     .contact-list-box {
         flex: 1 1 auto;
         width: 100%;
-        height: 100%;
     }
 
     .contact-detail {
         display: none;
-    }
 
-    .contact-detail.mobile-contact-detail {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
+        &.mobile-contact-detail {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
     }
 
     .go-back-button {
@@ -498,18 +493,11 @@ main.contacts {
             span {
                 display: none;
             }
-
-            img {
-                width: 32px;
-                height: 32px;
-            }
         }
     }
 
     .contact-separator {
-        height: 58px;
         margin: 0 16px 8px;
-        padding-left: 36px;
     }
 
     .contact-card {
@@ -542,10 +530,6 @@ main.contacts {
         h1 {
             font-size: 40px;
         }
-
-        span {
-            font-size: 20px;
-        }
     }
 
     .seperator-horizontal-blue {
@@ -554,20 +538,19 @@ main.contacts {
 
     .contact-detail-box {
         margin-top: 16px;
+
+        >h3 {
+            min-height: 48px;
+        }
     }
 
     .contact-detail-profile {
         flex-direction: column;
         align-items: flex-start;
-        gap: 16px;
         margin-bottom: 16px;
     }
 
     .contact-detail-name h2 {
         font-size: 28px;
-    }
-
-    .contact-detail-box>h3 {
-        min-height: 48px;
     }
 }

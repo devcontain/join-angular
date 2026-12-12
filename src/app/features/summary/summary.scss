@@ -1,7 +1,5 @@
 .summary-margin {
-    margin-left: var(--content-left);
-    margin-top: var(--content-top);
-    margin-right: var(--content-right);
+    margin: var(--content-top) var(--content-right) 0 var(--content-left);
     color: black;
 }
 
@@ -23,11 +21,9 @@
 
 .summary-spacer {
     height: 59px;
-    border: 3px solid;
-    border-color: #29ABE2;
+    border: 3px solid #29ABE2;
     border-radius: 4px;
-    margin-left: 30px;
-    margin-right: 30px;
+    margin-inline: 30px;
 }
 
 .summary-spacer-handy {
@@ -50,53 +46,70 @@
     }
 }
 
-.summary-todo-done-flex {
+.summary-todo-done-flex,
+.summary-board-progress-flex {
     display: flex;
     justify-content: space-between;
+}
+
+.summary-todo-done-flex {
     height: 196px;
     max-height: 196px;
 }
 
-.summary-todo-done {
-    transition: 0.05s;
-    width: 265px;
-    height: 168px;
-    background-color: white;
-    box-shadow: 0px 0px 4px 0px #0000001A;
-    border-radius: 30px;
+.summary-board-progress-flex {
+    margin-top: 28px;
+}
+
+.summary-todo-done,
+.summary-urgent-flex,
+.summary-board-progress {
     display: flex;
     align-items: center;
+    height: 168px;
+    background-color: white;
+    box-shadow: 0 0 4px #0000001A;
+    border-radius: 30px;
+    transition: 0.1s;
+
+    &:hover {
+        height: 184px;
+        background-color: #2A3647;
+        color: white;
+
+        h3,
+        span {
+            color: white;
+        }
+    }
+}
+
+.summary-todo-done,
+.summary-board-progress {
     justify-content: center;
+}
+
+.summary-todo-done {
+    width: 265px;
+    transition: 0.05s;
 
     img {
         height: 69px;
         width: 69px;
         margin-right: 18px;
     }
-}
 
-.summary-todo-done:hover {
-    margin-bottom: -2px;
-    width: 282px;
-    height: 184px;
-    transition: 0.05s;
-    background-color: #2A3647;
-    color: white;
+    &:hover {
+        margin-bottom: -2px;
+        width: 282px;
 
-    h3 {
-        color: white;
-    }
+        .summary-img-hover {
+            display: block;
+        }
 
-    span {
-        color: white;
-    }
-
-    .summary-img-hover {
-        display: block;
-    }
-
-    .summary-img {
-        display: none;
+        .summary-img {
+            display: none;
+        }
     }
 }
 
@@ -104,47 +117,33 @@
     display: none;
 }
 
-.summary-todo-done-numbers {
+.summary-todo-done-numbers,
+.summary-urgent-numbers {
     display: flex;
     flex-direction: column;
     align-items: center;
-
-    h3 {
-        font-weight: 600;
-        font-size: 64px;
-        margin: 0px;
-    }
 
     span {
         font-size: 20px;
     }
 }
 
-.summary-urgent-flex {
-    transition: 0.1s;
-    background-color: white;
-    box-shadow: 0px 0px 4px 0px #0000001A;
-    width: 560px;
-    height: 168px;
-    border-radius: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.summary-todo-done-numbers,
+.summary-urgent-numbers,
+.summary-board-progress {
+    h3 {
+        font-weight: 600;
+        font-size: 64px;
+        margin: 0;
+    }
 }
 
-.summary-urgent-flex:hover {
-    margin-bottom: -16px;
-    height: 184px;
-    transition: 0.1s;
-    background-color: #2A3647;
-    color: white;
+.summary-urgent-flex {
+    width: 560px;
+    justify-content: space-between;
 
-    h3 {
-        color: white;
-    }
-
-    span {
-        color: white;
+    &:hover {
+        margin-bottom: -16px;
     }
 }
 
@@ -161,26 +160,9 @@
     }
 }
 
-.summary-urgent-numbers {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    h3 {
-        font-weight: 600;
-        font-size: 64px;
-        margin: 0px;
-    }
-
-    span {
-        font-size: 20px;
-    }
-}
-
 .summary-urgent-spacer {
     height: 102.02px;
-    border: 1px solid;
-    border-color: #D1D1D1;
+    border: 1px solid #D1D1D1;
 }
 
 .summary-upcoming-deadline {
@@ -188,104 +170,46 @@
     flex-direction: column;
     margin-right: 65px;
 
+    h3,
+    span {
+        color: #2A3647;
+    }
+
     h3 {
         font-size: 21px;
-        font-weight: 700px;
-        color: #2A3647;
-        margin: 0px;
-        margin-bottom: 13px;
+        font-weight: 700;
+        margin: 0 0 13px;
     }
 
     span {
         font-weight: 400;
-        color: #2A3647;
         font-size: 16px;
     }
 }
 
-.summary-board-progress-flex {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 28px;
-}
-
 .summary-board-progress {
-    transition: 0.1s;
-    background-color: white;
-    box-shadow: 0px 0px 4px 0px #0000001A;
-    border-radius: 30px;
     width: 168px;
-    height: 168px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     flex-direction: column;
     text-align: center;
-
-    h3 {
-        font-weight: 600;
-        font-size: 64px;
-        margin: 0px;
-    }
 
     span {
         color: #2A3647;
         font-size: 21px;
         font-weight: 400;
     }
+
+    &:hover {
+        width: 184px;
+        margin-top: -16px;
+    }
 }
 
 .summary-board-progressl:hover {
-    height: 184px;
-    width: 184px;
-    transition: 0.1s;
-    background-color: #2A3647;
-    color: white;
     margin-right: -16px;
-    margin-top: -16px;
-
-    h3 {
-        color: white;
-    }
-
-    span {
-        color: white;
-    }
-}
-
-.summary-board-progress:hover {
-    height: 184px;
-    width: 184px;
-    transition: 0.1s;
-    margin-top: -16px;
-    background-color: #2A3647;
-    color: white;
-
-    h3 {
-        color: white;
-    }
-
-    span {
-        color: white;
-    }
 }
 
 .summary-board-progressr:hover {
-    height: 184px;
-    width: 184px;
-    transition: 0.1s;
-    background-color: #2A3647;
-    color: white;
     margin-left: -16px;
-    margin-top: -16px;
-
-    h3 {
-        color: white;
-    }
-
-    span {
-        color: white;
-    }
 }
 
 .summary-welcome {
@@ -293,15 +217,18 @@
     justify-content: center;
     flex-direction: column;
 
+    h1,
+    h2 {
+        margin: 0;
+    }
+
     h2 {
         font-weight: 500;
-        margin: 0px;
         color: #2A3647;
         font-size: 47px;
     }
 
     h1 {
-        margin: 0px;
         color: #29ABE2;
         font-size: 64px;
     }
@@ -323,12 +250,9 @@
         width: 100%;
         max-width: 560px;
 
-        h1 {
-            margin: 0px;
-        }
-
+        h1,
         p {
-            margin: 0px;
+            margin: 0;
         }
     }
 
@@ -339,8 +263,7 @@
     .summary-spacer-handy {
         display: block;
         width: 140px;
-        border: 2px solid;
-        border-color: #29ABE2;
+        border: 2px solid #29ABE2;
         border-radius: 4px;
         margin-top: 16px;
     }
@@ -350,20 +273,18 @@
     }
 
     .summary-tasks {
-        margin-right: 0px;
+        margin-right: 0;
     }
 
     .summary-welcome {
         position: absolute;
-        top: 0px;
-        left: 0px;
+        top: 0;
+        left: 0;
         width: 100%;
         height: 100%;
         text-align: center;
         background-color: white;
-        animation: handy-welcome 2s forwards;
-        animation-delay: 2s;
-        animation-iteration-count: 1
+        animation: handy-welcome 2s 2s forwards;
     }
 
     @keyframes handy-welcome {
@@ -377,7 +298,6 @@
 @media only screen and (max-width: 700px) {
     .summary-join-360 {
         height: 104px;
-        width: 100%;
         max-width: 396px;
 
         h1 {
@@ -389,17 +309,8 @@
         }
     }
 
-    .summary-spacer {
-        display: none;
-    }
-
     .summary-spacer-handy {
-        display: block;
         width: 90px;
-        border: 2px solid;
-        border-color: #29ABE2;
-        border-radius: 4px;
-        margin-top: 16px;
     }
 
     .summary-tasks-flex {
@@ -411,7 +322,7 @@
     .summary-tasks {
         width: 100%;
         height: 100%;
-        margin: 0px;
+        margin: 0;
     }
 
     .summary-todo-done-flex {
@@ -419,8 +330,8 @@
         max-height: 120px;
     }
 
-    .summary-todo-done {
-        width: 186px;
+    .summary-todo-done,
+    .summary-urgent-flex {
         height: 110px;
         border-radius: 20px;
 
@@ -428,7 +339,11 @@
             width: 40px;
             height: 40px;
         }
+    }
 
+    .summary-todo-done,
+    .summary-urgent,
+    .summary-board-progress {
         h3 {
             font-size: 47px;
         }
@@ -438,41 +353,27 @@
         }
     }
 
-    .summary-todo-done:hover {
-        width: 192px;
-        height: 112px;
+    .summary-todo-done {
+        width: 186px;
+
+        &:hover {
+            width: 192px;
+            height: 112px;
+        }
     }
 
     .summary-urgent-flex {
         width: 396px;
-        height: 110px;
-        border-radius: 20px;
 
-        img {
-            width: 40px;
-            height: 40px;
+        &:hover {
+            margin-bottom: -5px;
+            height: 115px;
         }
-    }
-
-    .summary-urgent-flex:hover {
-        margin-bottom: -5px;
-        height: 115px;
-        transition: 0.1s;
-        background-color: #2A3647;
-        color: white;
     }
 
     .summary-urgent {
         margin-left: 56px;
         margin-right: 20px;
-
-        h3 {
-            font-size: 47px;
-        }
-
-        span {
-            font-size: 14px;
-        }
     }
 
     .summary-urgent-spacer {
@@ -481,9 +382,7 @@
 
     .summary-upcoming-deadline {
         margin-left: 20px;
-    }
 
-    .summary-upcoming-deadline {
         h3 {
             font-size: 16px;
         }
@@ -497,33 +396,19 @@
         height: 116px;
         width: 116px;
 
-        h3 {
-            font-size: 47px;
-        }
-
-        span {
-            font-size: 14px;
+        &:hover {
+            height: 120px;
+            width: 120px;
+            margin-top: -2px;
         }
     }
 
     .summary-board-progressl:hover {
-        height: 120px;
-        width: 120px;
         margin-right: -4px;
-        margin-top: -2px;
-    }
-
-    .summary-board-progress:hover {
-        height: 120px;
-        width: 120px;
-        margin-top: -2px;
     }
 
     .summary-board-progressr:hover {
-        height: 120px;
-        width: 120px;
         margin-left: -4px;
-        margin-top: -2px;
     }
 }
 
@@ -532,29 +417,28 @@
         max-width: 310px;
     }
 
-    .summary-tasks-flex {
-        margin-top: 40px;
+    .summary-tasks-flex,
+    .summary-urgent-flex {
         width: 310px;
-        height: 384px;
     }
 
-    .summary-todo-done {
-        width: 145px;
-
+    .summary-todo-done,
+    .summary-urgent,
+    .summary-board-progress {
         h3 {
             font-size: 42px;
         }
     }
 
-    .summary-todo-done:hover {
-        width: 150px;
+    .summary-todo-done {
+        width: 145px;
+
+        &:hover {
+            width: 150px;
+        }
     }
 
     .summary-urgent-flex {
-        width: 310px;
-        height: 110px;
-        border-radius: 20px;
-
         img {
             margin-right: 10px;
         }
@@ -562,21 +446,13 @@
 
     .summary-urgent {
         margin-left: 24px;
-
-        h3 {
-            font-size: 42px;
-        }
-
-        span {
-            font-size: 14px;
-        }
     }
 
     .summary-upcoming-deadline {
         margin-right: 24px;
 
         h3 {
-            margin: 0px;
+            margin: 0;
         }
     }
 
@@ -584,32 +460,17 @@
         height: 95px;
         width: 95px;
 
-        h3 {
-            font-size: 42px;
-        }
-
-        span {
-            font-size: 14px;
+        &:hover {
+            height: 97px;
+            width: 97px;
         }
     }
 
     .summary-board-progressl:hover {
-        height: 97px;
-        width: 97px;
         margin-right: -2px;
-        margin-top: -2px;
-    }
-
-    .summary-board-progress:hover {
-        height: 97px;
-        width: 97px;
-        margin-top: -2px;
     }
 
     .summary-board-progressr:hover {
-        height: 97px;
-        width: 97px;
         margin-left: -2px;
-        margin-top: -2px;
     }
 }

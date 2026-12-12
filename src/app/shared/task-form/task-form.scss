@@ -132,14 +132,18 @@
     border: 1px solid #5dbee7 !important;
 }
 
-.styled-input {
+.styled-input,
+.add-task-description textarea {
     box-sizing: border-box;
     width: 100%;
-    height: 50px;
-    padding: 1px 20px;
     border: 1px solid #d1d1d1;
     border-radius: 10px;
     font-size: 20px;
+}
+
+.styled-input {
+    height: 50px;
+    padding: 1px 20px;
     background-color: white;
 }
 
@@ -156,13 +160,8 @@ textarea::placeholder {
     }
 
     textarea {
-        box-sizing: border-box;
-        width: 100%;
         resize: none;
-        border: 1px solid #d1d1d1;
-        border-radius: 10px;
         min-height: 162px;
-        font-size: 20px;
         padding: 20px;
     }
 
@@ -182,35 +181,40 @@ textarea::placeholder {
     }
 }
 
+.add-task-assigned-to input::placeholder,
+.add-task-category input::placeholder {
+    color: black;
+}
+
 .add-task-assigned-to {
     position: relative;
     z-index: 50;
 
-    input::placeholder {
-        color: black;
-    }
-
     .drop-down {
         z-index: 2;
-        scrollbar-width: auto;
-        scrollbar-color: auto;
+    }
+}
 
-        &::-webkit-scrollbar {
-            width: 4px;
-        }
+.add-task-assigned-to .drop-down,
+.add-task-subtask .selected-subtasks {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
 
-        &::-webkit-scrollbar-track {
-            background: transparent;
-        }
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
 
-        &::-webkit-scrollbar-thumb {
-            background-color: #a8a8a8;
-            border-radius: 10px;
-        }
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
 
-        &::-webkit-scrollbar-button {
-            display: none;
-        }
+    &::-webkit-scrollbar-thumb {
+        background-color: #a8a8a8;
+        border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-button {
+        display: none;
     }
 }
 
@@ -230,7 +234,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
     opacity: 0;
     cursor: pointer;
 }
-
 
 .add-task-prio {
     .prio-buttons {
@@ -306,10 +309,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
     position: relative;
     z-index: 40;
 
-    input::placeholder {
-        color: black;
-    }
-
     .drop-down {
         z-index: 2;
     }
@@ -333,25 +332,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
         max-height: 160px;
         overflow-y: auto;
         scrollbar-gutter: stable;
-        scrollbar-width: auto;
-        scrollbar-color: auto;
-
-        &::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        &::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        &::-webkit-scrollbar-thumb {
-            background-color: #a8a8a8;
-            border-radius: 10px;
-        }
-
-        &::-webkit-scrollbar-button {
-            display: none;
-        }
 
         .subtask-entry {
             display: flex;
@@ -427,7 +407,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
                 }
             }
         }
-
     }
 }
 
@@ -465,6 +444,11 @@ input[type='date']::-webkit-calendar-picker-indicator {
         }
     }
 
+    .white-button:hover,
+    .blue-button:hover {
+        box-shadow: 0 4px 4px #d1d1d1;
+    }
+
     .white-button {
         background-color: #f6f7f8;
         border: 1px solid #2a3647;
@@ -474,7 +458,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
         &:hover {
             border: 2px solid #5dbee7;
             color: #5dbee7;
-            box-shadow: 0 4px 4px #d1d1d1;
         }
 
         &:active {
@@ -491,7 +474,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
 
         &:hover {
             background-color: #5dbee7;
-            box-shadow: 0 4px 4px #d1d1d1;
         }
 
         &:active {
@@ -500,22 +482,26 @@ input[type='date']::-webkit-calendar-picker-indicator {
     }
 }
 
-.drop-down {
+.drop-down,
+.drop-down-category {
     position: absolute;
     background-color: white;
     left: 0;
+    width: 100%;
+    border-radius: 0 0 10px 10px;
+}
+
+.drop-down {
     z-index: 31;
     margin-top: -10px;
     padding-top: 16px;
     max-height: 280px;
-    width: 100%;
     overflow-y: auto;
-    border-radius: 0 0 10px 10px;
 }
 
-.contact-list-entry {
+.contact-list-entry,
+.drop-down-category .drop-down-category-entry {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     min-height: 24px;
     padding: 16px;
@@ -526,6 +512,10 @@ input[type='date']::-webkit-calendar-picker-indicator {
         background-color: #eee;
         cursor: pointer;
     }
+}
+
+.contact-list-entry {
+    justify-content: space-between;
 
     &.selected {
         background-color: #2a3647;
@@ -556,30 +546,11 @@ input[type='date']::-webkit-calendar-picker-indicator {
 }
 
 .drop-down-category {
-    position: absolute;
-    background-color: white;
     top: 78px;
-    left: 0;
-    width: 100%;
     z-index: 10;
-    border-radius: 0 0 10px 10px;
 
-    .drop-down-category-entry {
-        display: flex;
-        align-items: center;
-        min-height: 24px;
-        padding: 16px;
-        border-radius: 10px;
-        margin-bottom: 2px;
-
-        span {
-            font-size: 20px;
-        }
-
-        &:hover {
-            background-color: #eee;
-            cursor: pointer;
-        }
+    .drop-down-category-entry span {
+        font-size: 20px;
     }
 }
 
@@ -680,7 +651,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
         .input-box {
             flex: 0 1 auto;
             width: 100%;
-            max-width: 440px;
         }
     }
 }
@@ -688,10 +658,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
 @media (max-width: 600px) {
     .add-task h1 {
         font-size: 47px;
-    }
-
-    .input-wrapper .input-box {
-        width: 100%;
     }
 
     .contact-list-entry {
@@ -711,15 +677,10 @@ input[type='date']::-webkit-calendar-picker-indicator {
 
     .add-task-prio .prio-buttons label {
         font-size: 14px;
-        height: 56px;
 
         img {
             width: 14px;
         }
-    }
-
-    .add-task-prio .prio-buttons input:checked+label {
-        font-size: 14px;
     }
 
     .bottom-section {
@@ -736,10 +697,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
         }
     }
 
-    .input-wrapper .input-box {
-        width: 100%;
-    }
-
     .styled-input,
     .add-task-description textarea {
         font-size: 16px;
@@ -751,12 +708,7 @@ input[type='date']::-webkit-calendar-picker-indicator {
 
         img {
             width: 10px;
-            margin-left: 4px;
         }
-    }
-
-    .add-task-prio .prio-buttons input:checked+label {
-        font-size: 12px;
     }
 
     .bottom-section {

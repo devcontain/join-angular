@@ -1,13 +1,12 @@
 .overlay {
-    background: rgba(0, 0, 0, 0.2);
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     height: 100vh;
     width: 100vw;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: rgba(0, 0, 0, 0.2);
     z-index: 1024;
     backdrop-filter: blur(2px);
 }
@@ -67,19 +66,17 @@
         }
     }
 
-    .overlay-box-body {
-        .overlay-body-content {
-            position: relative;
-            top: 137px;
-            left: 97px;
+    .overlay-box-body .overlay-body-content {
+        position: relative;
+        top: 137px;
+        left: 97px;
+        display: flex;
+
+        .edit-contact-form-buttons {
             display: flex;
 
-            .edit-contact-form-buttons {
-                display: flex;
-
-                img {
-                    filter: invert(87%) sepia(99%) saturate(0%) hue-rotate(68deg) brightness(103%) contrast(100%);
-                }
+            img {
+                filter: invert(87%) sepia(99%) saturate(0%) hue-rotate(68deg) brightness(103%) contrast(100%);
             }
         }
     }
@@ -100,7 +97,7 @@
         font-size: 47px;
         font-weight: 500;
         border: 3px solid white;
-        box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
         border-radius: 120px;
 
         img {
@@ -137,11 +134,11 @@
         border-radius: 10px;
         font-size: 20px;
         background-color: white;
-    }
 
-    input:focus {
-        outline: none;
-        border: 1px solid #5dbee7;
+        &:focus {
+            outline: none;
+            border-color: #5dbee7;
+        }
     }
 }
 
@@ -155,74 +152,65 @@ button {
     img {
         margin-left: 10px;
     }
-}
 
-button.white-button {
-    width: 110px;
-    background-color: #f6f7f8;
-    border: 1px solid #2A3647;
-    color: #2A3647;
-    font-size: 20px;
+    &.white-button,
+    &.blue-button {
+        span {
+            font-size: inherit;
+            color: inherit;
+        }
 
-    span {
-        font-size: 20px;
+        &:hover {
+            box-shadow: 0 4px 4px #d1d1d1;
+        }
+    }
+
+    &.white-button {
+        width: 110px;
+        background-color: #f6f7f8;
+        border: 1px solid #2A3647;
         color: #2A3647;
+        font-size: 20px;
+
+        img {
+            filter: invert(17%) sepia(10%) saturate(1965%) hue-rotate(176deg) brightness(92%) contrast(86%);
+        }
+
+        &:hover {
+            border: 2px solid #5dbee7;
+            color: #5dbee7;
+
+            img {
+                filter: invert(67%) sepia(42%) saturate(534%) hue-rotate(155deg) brightness(95%) contrast(90%);
+            }
+        }
+
+        &:active {
+            border: 1px solid #091931;
+            color: #091931;
+
+            img {
+                filter: invert(7%) sepia(28%) saturate(3492%) hue-rotate(193deg) brightness(97%) contrast(97%);
+            }
+        }
     }
 
-    img {
-        margin-left: 10px;
-        filter: invert(17%) sepia(10%) saturate(1965%) hue-rotate(176deg) brightness(92%) contrast(86%);
-    }
-}
-
-button.white-button:hover {
-    border: 2px solid #5dbee7;
-    box-shadow: 0px 4px 4px #d1d1d1;
-    color: #5dbee7;
-
-    span {
-        color: #5dbee7;
-    }
-
-    img {
-        filter: invert(67%) sepia(42%) saturate(534%) hue-rotate(155deg) brightness(95%) contrast(90%);
-    }
-}
-
-button.white-button:active {
-    border: 1px solid #091931;
-    color: #091931;
-
-    span {
-        color: #091931;
-    }
-
-    img {
-        filter: invert(7%) sepia(28%) saturate(3492%) hue-rotate(193deg) brightness(97%) contrast(97%);
-    }
-}
-
-button.blue-button {
-    width: 111px;
-    margin-left: 25px;
-    background-color: #2A3647;
-    border: none;
-    color: white;
-    font-size: 21px;
-
-    span {
-        font-size: 21px;
+    &.blue-button {
+        width: 111px;
+        margin-left: 25px;
+        background-color: #2A3647;
+        border: none;
         color: white;
+        font-size: 21px;
+
+        &:hover {
+            background-color: #5dbee7;
+        }
+
+        &:active {
+            background-color: #091931;
+        }
     }
-}
-
-button.blue-button:hover {
-    background-color: #5dbee7;
-    box-shadow: 0px 4px 4px #d1d1d1;
-}
-
-button.blue-button:active {
-    background-color: #091931;
 }
 
 .overlay-box .edit-contact-form-buttons button.create-contact-button {
@@ -234,59 +222,44 @@ button.blue-button:active {
     white-space: nowrap;
 }
 
-@media(max-width: 1300px) {
+@media (max-width: 1300px) {
     .overlay-box {
         height: 400px;
         width: 800px;
-        background-color: white;
         border-radius: 20px;
-        z-index: 2048;
-        display: flex;
-
-        .edit-contact-form-box {
-            margin-left: 48px;
-            gap: 21px;
-        }
 
         .overlay-box-head {
             height: calc(100% - 103px);
             width: calc(302px - 31px);
-            position: relative;
-            left: 0;
-            background-color: #2A3647;
             border-radius: 20px 0 0 20px;
             padding: 103px 0 0 31px;
 
             h1 {
-                color: white;
                 font-size: 40px;
                 margin: 11px 0;
             }
         }
 
-        .overlay-box-body {
-            .overlay-body-content {
-                position: relative;
-                top: 91px;
-                left: 64px;
-                display: flex;
-            }
+        .overlay-box-body .overlay-body-content {
+            top: 91px;
+            left: 64px;
         }
 
-        .profile-badge-big-box {
-            .profile-badge-big {
-                height: 76px;
-                width: 76px;
-                font-size: 31px;
+        .profile-badge-big-box .profile-badge-big {
+            height: 76px;
+            width: 76px;
+            font-size: 31px;
 
-                img {
-                    width: 43px;
-                    height: 43px;
-                }
+            img {
+                width: 43px;
+                height: 43px;
             }
         }
 
         .edit-contact-form-box {
+            margin-left: 48px;
+            gap: 21px;
+
             input {
                 width: 253px;
                 height: 32px;
@@ -295,12 +268,10 @@ button.blue-button:active {
                 border-radius: 7px;
             }
 
-            .input-with-img-wrapper {
-                img {
-                    right: 30px;
-                    height: 16px;
-                    width: 16px;
-                }
+            .input-with-img-wrapper img {
+                right: 30px;
+                height: 16px;
+                width: 16px;
             }
         }
 
@@ -309,51 +280,40 @@ button.blue-button:active {
             width: 22px;
             top: 32px;
             right: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
 
             img {
                 height: 16px;
                 width: 16px;
-                object-fit: none;
             }
         }
 
         .edit-contact-form-buttons {
-            button.white-button {
-                width: 100px;
+
+            button.white-button,
+            button.blue-button {
                 height: 37px;
                 font-size: 13px;
+            }
 
-                span {
-                    font-size: 13px;
-                }
+            button.white-button {
+                width: 100px;
             }
 
             button.blue-button {
                 width: 99px;
-                height: 37px;
                 margin-left: 17px;
-                font-size: 13px;
-
-                span {
-                    font-size: 13px;
-                }
 
                 &.create-contact-button {
                     width: auto;
                     min-width: 130px;
                     padding: 0 12px;
-                    white-space: nowrap;
                 }
             }
         }
     }
 }
 
-
-@media(max-width: 950px) {
+@media (max-width: 950px) {
     .overlay-box {
         height: 760px;
         width: 396px;
@@ -365,7 +325,6 @@ button.blue-button:active {
             width: 396px;
             border-radius: 20px 20px 0 0;
             padding: 0;
-            flex-shrink: 0;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -373,43 +332,36 @@ button.blue-button:active {
 
             h1 {
                 font-size: 47px;
-                margin: 11px 0;
                 margin-left: 24px;
             }
 
-            .separator-horizontal-blue {
+            .separator-horizontal-blue,
+            img {
                 margin-left: 24px;
             }
 
             img {
                 object-fit: none;
-                margin-left: 24px;
                 margin-top: 12px;
             }
         }
 
-        .overlay-box-body {
-            .overlay-body-content {
-                top: -60px;
-                left: 0;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                gap: 32px;
+        .overlay-box-body .overlay-body-content {
+            top: -60px;
+            left: 0;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
 
-                .edit-contact-form-buttons {
-                    display: flex;
-                    justify-content: center;
-                }
+            .edit-contact-form-buttons {
+                justify-content: center;
             }
         }
 
-        .profile-badge-big-box {
-            .profile-badge-big {
-                height: 114px;
-                width: 114px;
-            }
+        .profile-badge-big-box .profile-badge-big {
+            height: 114px;
+            width: 114px;
         }
 
         .edit-contact-form-box {
@@ -425,58 +377,39 @@ button.blue-button:active {
                 border-radius: 10px;
             }
 
-            .input-with-img-wrapper {
-                img {
-                    right: 44px;
-                    height: 24px;
-                    width: 24px;
-                }
+            .input-with-img-wrapper img {
+                right: 44px;
+                height: 24px;
+                width: 24px;
             }
         }
 
-        .close-overlay-box {
-            img {
-                filter: invert(100%) sepia(35%) saturate(2%) hue-rotate(63deg) brightness(106%) contrast(100%);
-            }
+        .close-overlay-box img {
+            filter: invert(100%) sepia(35%) saturate(2%) hue-rotate(63deg) brightness(106%) contrast(100%);
         }
 
         .edit-contact-form-buttons {
-            button.white-button {
-                width: 82px;
+
+            button.white-button,
+            button.blue-button {
                 height: 51px;
                 font-size: 20px;
-
-                span {
-                    font-size: 20px;
-                }
             }
 
-            button.blue-button {
-                width: 99px;
-                height: 51px;
-                margin-left: 17px;
-                font-size: 20px;
+            button.white-button {
+                width: 82px;
+            }
 
+            button.blue-button.create-contact-button {
                 span {
-                    font-size: 20px;
-                }
-
-                &.create-contact-button {
-                    width: auto;
-                    min-width: 130px;
-                    padding: 0 12px;
-
-                    span {
-                        font-size: 13px;
-                    }
+                    font-size: 13px;
                 }
             }
         }
     }
 }
 
-
-@media(max-width: 450px) {
+@media (max-width: 450px) {
     .overlay-box {
         width: 300px;
         height: auto;
@@ -492,49 +425,19 @@ button.blue-button:active {
             }
         }
 
-        .overlay-box-body {
-            .overlay-body-content {
-                top: -50px;
-                gap: 24px;
-            }
-        }
-
-        .profile-badge-big-box {
-            .profile-badge-big {
-                height: 94px;
-                width: 94px;
-            }
-        }
-
-        .edit-contact-form-box {
-            margin-left: 0;
+        .overlay-box-body .overlay-body-content {
+            top: -50px;
             gap: 24px;
-
-            input {
-                width: 236px;
-                margin-left: 0;
-            }
         }
 
-        .close-overlay-box {
-            img {
-                filter: invert(100%) sepia(35%) saturate(2%) hue-rotate(63deg) brightness(106%) contrast(100%);
-            }
+        .profile-badge-big-box .profile-badge-big {
+            height: 94px;
+            width: 94px;
         }
 
-        .edit-contact-form-buttons {
-            button.white-button {
-                width: 82px;
-                height: 51px;
-                font-size: 20px;
-            }
-
-            button.blue-button {
-                width: 99px;
-                height: 51px;
-                margin-left: 17px;
-                font-size: 20px;
-            }
+        .edit-contact-form-box input {
+            width: 236px;
+            margin-left: 0;
         }
     }
 }

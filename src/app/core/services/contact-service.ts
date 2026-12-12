@@ -34,4 +34,8 @@ export class Contact {
 
         this.taskService.updateAssignedContact(updatedContact);
     }
+
+    addContact(contact: ContactModel): void {
+        this.contacts.update(contacts => [...contacts, contact]);
+    }
 }

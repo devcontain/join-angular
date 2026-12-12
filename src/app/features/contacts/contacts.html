@@ -1,7 +1,7 @@
 <main class="contacts">
     <div class="contact-list-box">
         <div class="add-contact-button-box">
-            <button type="button">
+            <button type="button" (click)="openAddContactModal()">
                 <span>Add new contact</span>
                 <img src="assets/images/person_add.svg" alt="" />
             </button>
@@ -108,7 +108,7 @@
 
 </main>
 
-@if (contactModalOpen() && selectedContact(); as contact) {
-<app-contact-modal [contact]="contact" (close)="closeContactModal()" (delete)="deleteContact($event)"
-    (save)="updateContact($event)" />
+@if (contactModalOpen()) {
+<app-contact-modal [contact]="isCreatingContact() ? null : selectedContact()" [isCreating]="isCreatingContact()"
+    (close)="closeContactModal()" (delete)="deleteContact($event)" (save)="saveContact($event)" />
 }

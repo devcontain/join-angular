@@ -102,6 +102,13 @@
         border: 3px solid white;
         box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
         border-radius: 120px;
+
+        img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
     }
 }
 
@@ -218,6 +225,15 @@ button.blue-button:active {
     background-color: #091931;
 }
 
+.overlay-box .edit-contact-form-buttons button.create-contact-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    padding: 0 16px;
+    white-space: nowrap;
+}
+
 @media(max-width: 1300px) {
     .overlay-box {
         height: 400px;
@@ -324,10 +340,18 @@ button.blue-button:active {
                 span {
                     font-size: 13px;
                 }
+
+                &.create-contact-button {
+                    width: auto;
+                    min-width: 130px;
+                    padding: 0 12px;
+                    white-space: nowrap;
+                }
             }
         }
     }
 }
+
 
 @media(max-width: 950px) {
     .overlay-box {
@@ -436,10 +460,21 @@ button.blue-button:active {
                 span {
                     font-size: 20px;
                 }
+
+                &.create-contact-button {
+                    width: auto;
+                    min-width: 130px;
+                    padding: 0 12px;
+
+                    span {
+                        font-size: 13px;
+                    }
+                }
             }
         }
     }
 }
+
 
 @media(max-width: 450px) {
     .overlay-box {

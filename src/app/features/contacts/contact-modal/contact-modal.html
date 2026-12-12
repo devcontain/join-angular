@@ -1,7 +1,7 @@
 <div class="overlay">
     <section class="overlay-box">
         <div class="overlay-box-head">
-            <h1>Edit contact</h1>
+            <h1>{{ isCreating() ? 'Add contact' : 'Edit contact' }}</h1>
             <div class="separator-horizontal-blue"></div>
         </div>
 
@@ -12,41 +12,53 @@
 
             <div class="overlay-body-content">
                 <div class="profile-badge-big-box">
-                    <div class="profile-badge-big" [style.background-color]="contact().color">
-                        {{ contact().firstname.charAt(0).toUpperCase() }}{{ contact().lastname.charAt(0).toUpperCase()
-                        }}
+                    <div class="profile-badge-big" [style.background-color]="contact()?.color ?? '#d1d1d1'">
+                        @if (contact(); as currentContact) {
+                        {{ currentContact.firstname.charAt(0).toUpperCase() }}{{
+                        currentContact.lastname.charAt(0).toUpperCase() }}
+                        } @else {
+                        <img src="assets/images/person.svg" alt="" />
+                        }
                     </div>
                 </div>
 
                 <form class="edit-contact-form-box"
                     (submit)="$event.preventDefault(); saveContact(nameInput.value, emailInput.value, phoneInput.value)">
+
                     <div class="input-with-img-wrapper">
                         <input class="styled-input edit-contact-input focus-blue" type="text" name="name"
                             placeholder="Name" aria-label="Name" #nameInput
-                            [value]="contact().firstname + ' ' + contact().lastname" required />
+                            [value]="contact() ? contact()!.firstname + ' ' + contact()!.lastname : ''" required />
                         <img src="assets/images/person.svg" alt="" />
                     </div>
 
                     <div class="input-with-img-wrapper">
                         <input class="styled-input edit-contact-input focus-blue" type="email" name="email"
-                            placeholder="Email" aria-label="Email" #emailInput [value]="contact().email" required />
+                            placeholder="Email" aria-label="Email" #emailInput [value]="contact()?.email ?? ''"
+                            required />
                         <img src="assets/images/mail.svg" alt="" />
                     </div>
 
                     <div class="input-with-img-wrapper">
-
                         <input class="styled-input edit-contact-input focus-blue" type="tel" name="phone"
-                            placeholder="Phone" aria-label="Phone" #phoneInput [value]="contact().phone" required />
+                            placeholder="Phone" aria-label="Phone" #phoneInput [value]="contact()?.phone ?? ''"
+                            required />
                         <img src="assets/images/call.svg" alt="" />
                     </div>
 
                     <div class="edit-contact-form-buttons">
+                        @if (isCreating()) {
+                        <button type="button" class="white-button" (click)="closeModal()">
+                            <span>Cancel</span>
+                        </button>
+                        } @else {
                         <button type="button" class="white-button" (click)="deleteContact()">
                             <span>Delete</span>
                         </button>
+                        }
 
-                        <button type="submit" class="blue-button">
-                            <span>Save</span>
+                        <button type="submit" class="blue-button" [class.create-contact-button]="isCreating()">
+                            <span>{{ isCreating() ? 'Create contact' : 'Save' }}</span>
                             <img src="assets/images/check.svg" alt="" />
                         </button>
                     </div>

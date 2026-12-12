@@ -8,7 +8,9 @@ import { Contact as ContactModel } from '../../../models/contact-models';
   templateUrl: './contact-modal.html',
 })
 export class ContactModal {
-  readonly contact = input.required<ContactModel>();
+  readonly contact = input<ContactModel | null>(null);
+  readonly isCreating = input(false);
+
   readonly close = output<void>();
   readonly delete = output<ContactModel>();
   readonly save = output<ContactModel>();
@@ -18,7 +20,11 @@ export class ContactModal {
   }
 
   deleteContact(): void {
-    this.delete.emit(this.contact());
+    const contact = this.contact();
+
+    if (contact) {
+      this.delete.emit(contact);
+    }
   }
 
   saveContact(name: string, email: string, phone: string): void {
@@ -26,12 +32,31 @@ export class ContactModal {
 
     if (!firstname || !lastname.length || !email.trim() || !phone.trim()) return;
 
+    const contact = this.contact();
+
     this.save.emit({
-      ...this.contact(),
+      id: contact?.id ?? Date.now(),
       firstname,
       lastname: lastname.join(' '),
       email: email.trim(),
-      phone: phone.trim()
+      phone: phone.trim(),
+      color: contact?.color ?? this.getRandomColor()
     });
+  }
+
+  private getRandomColor(): string {
+    const colors = [
+      '#ff7a00',
+      '#9327ff',
+      '#6e52ff',
+      '#fc71ff',
+      '#ffbb2b',
+      '#1fd7c1',
+      '#462f8a',
+      '#ff4646',
+      '#00bee8'
+    ];
+
+    return colors[Math.floor(Math.random() * colors.length)];
   }
 }

@@ -250,9 +250,10 @@ h2.single-task-header {
         box-sizing: border-box;
         scrollbar-width: auto;
         scrollbar-color: auto;
+        scrollbar-gutter: stable;
 
         &::-webkit-scrollbar {
-            width: 8px;
+            width: 4px;
         }
 
         &::-webkit-scrollbar-track {

@@ -1,10 +1,9 @@
-
 import { Component, inject, signal, computed } from '@angular/core';
 import { CdkDrag, CdkDragDrop, CdkDropList, CdkDropListGroup, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { TaskCard } from './task-card/task-card';
 import { Task, TaskStatus } from '../../core/services/task-service';
 import { Task as TaskModel } from '../../models/task-models';
-import { TaskModal, } from './task-modal/task-modal';
+import { TaskModal } from './task-modal/task-modal';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
@@ -21,11 +20,25 @@ import { LanguageService } from '../../core/services/language-service';
 })
 export class Board {
   readonly taskservice = inject(Task);
-  readonly selectedTask = signal<TaskModel | null>(null);
+  readonly selectedTaskId = signal<number | null>(null);
+  readonly selectedEditTask = signal<TaskModel | null>(null);
   readonly selectedMoveTask = signal<TaskModel | null>(null);
   readonly newTaskStatus = signal<TaskStatus | null>(null);
   private readonly breakpointObserver = inject(BreakpointObserver);
   readonly languageService = inject(LanguageService);
+
+  readonly selectedTask = computed(() => {
+    const id = this.selectedTaskId();
+
+    if (id === null) return null;
+
+    return [
+      ...this.taskservice.todo(),
+      ...this.taskservice.tasksinprogress(),
+      ...this.taskservice.awaitingfeedback(),
+      ...this.taskservice.done()
+    ].find(task => task.id === id) ?? null;
+  });
 
   search = signal('');
 
@@ -117,11 +130,20 @@ export class Board {
   }
 
   openTask(task: TaskModel): void {
-    this.selectedTask.set(task);
+    this.selectedTaskId.set(task.id);
   }
 
   closeTask(): void {
-    this.selectedTask.set(null);
+    this.selectedTaskId.set(null);
+  }
+
+  openEditTask(task: TaskModel): void {
+    this.closeTask();
+    this.selectedEditTask.set(task);
+  }
+
+  closeEditTask(): void {
+    this.selectedEditTask.set(null);
   }
 
   deleteTask(task: TaskModel): void {

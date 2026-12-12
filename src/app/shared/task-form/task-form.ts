@@ -1,7 +1,5 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output, OnInit, inject, signal, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { inject, signal } from '@angular/core';
-import { HostListener } from '@angular/core';
 import { Contact } from '../../core/services/contact-service';
 import { Subtask } from '../../models/task-models';
 import { Contact as ContactModel } from '../../models/task-models';
@@ -16,7 +14,7 @@ import { LanguageService } from '../../core/services/language-service';
   styleUrl: './task-form.scss',
   templateUrl: './task-form.html',
 })
-export class TaskForm {
+export class TaskForm implements OnInit {
   readonly taskService = inject(TaskService);
   private readonly router = inject(Router);
   readonly languageService = inject(LanguageService);
@@ -34,7 +32,7 @@ export class TaskForm {
   readonly assignedToDropdownOpen = signal(false);
   readonly selectedContacts = signal<number[]>([]);
 
-  readonly subtasks = signal<string[]>([]);
+  readonly subtasks = signal<Subtask[]>([]);
   readonly subtaskInput = signal('');
   readonly subtaskInputActive = signal(false);
   readonly editingSubtaskIndex = signal<number | null>(null);
@@ -45,7 +43,34 @@ export class TaskForm {
 
   readonly status = input<TaskStatus>('todo');
   readonly isModal = input(false);
+  readonly editTask = input<TaskModel | null>(null);
+  readonly isEditing = computed(() => this.editTask() !== null);
+
   readonly closed = output<void>();
+
+  ngOnInit(): void {
+    const task = this.editTask();
+
+    if (task) {
+      this.loadTaskData(task);
+    }
+  }
+
+  loadTaskData(task: TaskModel): void {
+    this.title.set(task.title);
+    this.description.set(task.description);
+    this.dueDate.set(task.date);
+    this.priority.set(task.prio);
+    this.category.set(task.category);
+
+    this.selectedContacts.set(
+      task.contacts.map(contact => contact.id)
+    );
+
+    this.subtasks.set(
+      task.subtasks.map(subtask => ({ ...subtask }))
+    );
+  }
 
   onDateChange(date: string): void {
     if (!date) return;
@@ -90,13 +115,21 @@ export class TaskForm {
     const title = this.subtaskInput().trim();
     if (!title) return;
 
-    this.subtasks.update(tasks => [...tasks, title]);
+    this.subtasks.update(tasks => [
+      ...tasks,
+      {
+        id: Math.max(-1, ...tasks.map(task => task.id)) + 1,
+        name: title,
+        isChecked: false
+      }
+    ]);
+
     this.clearSubtaskInput();
   }
 
   editSubtask(index: number): void {
     this.editingSubtaskIndex.set(index);
-    this.editingSubtaskTitle.set(this.subtasks()[index]);
+    this.editingSubtaskTitle.set(this.subtasks()[index].name);
   }
 
   saveEditedSubtask(): void {
@@ -106,7 +139,9 @@ export class TaskForm {
     if (!title || index === null) return;
 
     this.subtasks.update(tasks =>
-      tasks.map((task, i) => i === index ? title : task)
+      tasks.map((task, i) =>
+        i === index ? { ...task, name: title } : task
+      )
     );
 
     this.cancelEditSubtask();
@@ -156,7 +191,9 @@ export class TaskForm {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    if (parsedDate < today) return false;
+    const isOriginalDate = this.editTask()?.date === date.trim();
+
+    if (parsedDate < today && !isOriginalDate) return false;
 
     return (
       parsedDate.getFullYear() === year &&
@@ -176,11 +213,7 @@ export class TaskForm {
   }
 
   getTaskSubtasks(): Subtask[] {
-    return this.subtasks().map((name, index) => ({
-      id: index,
-      name: name,
-      isChecked: false
-    }));
+    return this.subtasks().map(task => ({ ...task }));
   }
 
   getTaskContacts(): ContactModel[] {
@@ -191,7 +224,7 @@ export class TaskForm {
 
   getTaskData(): TaskModel {
     return {
-      id: Date.now(),
+      id: this.editTask()?.id ?? Date.now(),
       title: this.title().trim(),
       description: this.description().trim(),
       date: this.dueDate(),
@@ -203,6 +236,8 @@ export class TaskForm {
   }
 
   createTask(): void {
+    if (this.taskCreated()) return;
+
     this.formSubmitted.set(true);
 
     const isValid =
@@ -212,11 +247,23 @@ export class TaskForm {
 
     if (!isValid) return;
 
+    if (this.editingSubtaskIndex() !== null) {
+      if (!this.editingSubtaskTitle().trim()) return;
+
+      this.saveEditedSubtask();
+    }
+
     if (this.subtaskInput().trim()) {
       this.confirmSubtask();
     }
 
     const task = this.getTaskData();
+
+    if (this.isEditing()) {
+      this.taskService.updateTask(task);
+      this.closed.emit();
+      return;
+    }
 
     this.taskService.addTask(task, this.status());
     this.clearForm();
@@ -231,5 +278,9 @@ export class TaskForm {
         this.router.navigate(['/board']);
       }
     }, 1500);
+  }
+
+  closeForm(): void {
+    this.closed.emit();
   }
 }

@@ -389,6 +389,47 @@ input[type='date']::-webkit-calendar-picker-indicator {
     }
 }
 
+.edit-mode {
+    .edit-close-button {
+        display: flex;
+        margin-left: auto;
+        margin-bottom: var(--spacing-lg);
+        width: 32px;
+        height: 32px;
+
+        img {
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    .input-wrapper {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        min-height: 0;
+
+        .input-box {
+            flex: 0 1 auto;
+            width: 100%;
+            max-width: none;
+            gap: var(--spacing-md);
+        }
+
+        >.separator-vertical {
+            display: none;
+        }
+    }
+
+    .selected-contacts {
+        justify-content: start;
+    }
+
+    .bottom-section {
+        justify-content: flex-end;
+        margin: var(--spacing-lg) 0 0;
+    }
+}
+
 @media (max-width: 1030px) {
     .input-wrapper {
         align-items: flex-start;
@@ -487,4 +528,13 @@ input[type='date']::-webkit-calendar-picker-indicator {
         }
     }
 
+    .edit-mode {
+        .edit-close-button {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .bottom-section {
+            margin-top: var(--spacing-md);
+        }
+    }
 }

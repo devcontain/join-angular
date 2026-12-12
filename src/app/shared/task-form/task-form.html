@@ -1,5 +1,14 @@
-<main class="add-task">
+<main class="add-task" [class.edit-mode]="isEditing()">
+
+    @if (!isEditing()) {
     <h1>{{ languageService.texts().taskForm.heading }}</h1>
+    }
+
+    @if (isEditing()) {
+    <button class="edit-close-button icon-button" type="button" aria-label="Close" (click)="closeForm()">
+        <img src="assets/images/cross.svg" alt="" />
+    </button>
+    }
 
     <form class="add-task-form-section" autocomplete="off" novalidate (ngSubmit)="createTask()">
         <div class="input-wrapper">
@@ -59,6 +68,7 @@
                         }
                     </div>
                     }
+
                     <div class="selected-contacts">
                         @for (contact of contactService.sortedContacts(); track contact.id) {
                         @if (isContactSelected(contact.id)) {
@@ -116,6 +126,7 @@
                     </div>
                 </div>
 
+                @if (!isEditing()) {
                 <div class="add-task-category">
                     <div class="required-header">
                         <h3>{{ languageService.texts().taskForm.category }}</h3>
@@ -135,6 +146,7 @@
                     </div>
                     <span class="required-field" [class.invisible]="!formSubmitted() || isCategoryValid()">
                         {{ languageService.texts().taskForm.required }}</span>
+
                     @if (categoryDropdownOpen()) {
                     <div class="drop-down-category">
                         @for (item of categories; track item) {
@@ -146,6 +158,7 @@
                     </div>
                     }
                 </div>
+                }
 
                 <div class="add-task-subtask">
                     <h3>{{ languageService.texts().taskForm.subtask }}</h3>
@@ -178,7 +191,7 @@
                     </div>
 
                     <div class="selected-subtasks custom-scrollbar stable-scrollbar">
-                        @for (subtask of subtasks(); track $index) {
+                        @for (subtask of subtasks(); track subtask.id) {
                         <div class="subtask-entry" [class.editing]="editingSubtaskIndex() === $index">
 
                             @if (editingSubtaskIndex() === $index) {
@@ -186,7 +199,7 @@
                                 (keydown.enter)="$event.preventDefault(); saveEditedSubtask()"
                                 (keydown.escape)="cancelEditSubtask()" />
                             } @else {
-                            <span>{{ subtask }}</span>
+                            <span>{{ subtask.name }}</span>
                             }
 
                             <div class="subtask-actions">
@@ -218,19 +231,23 @@
         </div>
 
         <section class="bottom-section">
+            @if (!isEditing()) {
             <div class="bottom-text">
                 <span style="color: #FF8190;">*</span>
                 <span>{{ languageService.texts().taskForm.required }}</span>
             </div>
+            }
 
             <div class="bottom-buttons">
+                @if (!isEditing()) {
                 <button class="white-button" type="button" (click)="clearForm()">
                     <span>{{ languageService.texts().taskForm.clear }}</span>
                     <img src="assets/images/cross.svg" alt="" />
                 </button>
+                }
 
                 <button class="blue-button create-task-button" type="submit">
-                    <span>{{ languageService.texts().taskForm.createTask }}</span>
+                    <span>{{ isEditing() ? 'OK' : languageService.texts().taskForm.createTask }}</span>
                     <img src="assets/images/check.png" alt="" />
                 </button>
             </div>

@@ -147,11 +147,10 @@
             </div>
         </div>
     </section>
-
 </main>
 
 @if (selectedTask(); as task) {
-<app-task-modal [task]="task" (closed)="closeTask()" (delete)="deleteTask($event)"
+<app-task-modal [task]="task" (closed)="closeTask()" (delete)="deleteTask($event)" (edit)="openEditTask($event)"
     (subtaskChanged)="taskservice.toggleSubtask($event.taskId, $event.subtaskId)" />
 }
 
@@ -160,6 +159,15 @@
     <div class="add-task-modal" (click)="$event.stopPropagation()">
         <app-task-form class="custom-scrollbar stable-scrollbar" [status]="status" [isModal]="true"
             (closed)="closeAddTask()" />
+    </div>
+</div>
+}
+
+@if (selectedEditTask(); as task) {
+<div class="add-task-overlay" (click)="closeEditTask()">
+    <div class="add-task-modal edit-task-modal" (click)="$event.stopPropagation()">
+        <app-task-form class="custom-scrollbar stable-scrollbar" [editTask]="task" [isModal]="true"
+            (closed)="closeEditTask()" />
     </div>
 </div>
 }

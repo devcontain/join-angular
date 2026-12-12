@@ -16,6 +16,29 @@ export class Task {
         this[status].update(tasks => [...tasks, task]);
     }
 
+    updateTask(updatedTask: TaskModel): void {
+        const lists = [
+            this.todo,
+            this.tasksinprogress,
+            this.awaitingfeedback,
+            this.done
+        ];
+
+        for (const list of lists) {
+            if (!list().some(task => task.id === updatedTask.id)) continue;
+
+            list.update(tasks =>
+                tasks.map(task =>
+                    task.id === updatedTask.id
+                        ? updatedTask
+                        : task
+                )
+            );
+
+            return;
+        }
+    }
+
     toggleSubtask(taskId: number, subtaskId: number): void {
         const lists = [
             this.todo,

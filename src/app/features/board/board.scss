@@ -234,6 +234,14 @@ button.add-task-button {
     }
 }
 
+.edit-task-modal {
+    width: 525px;
+
+    app-task-form {
+        padding: var(--spacing-xl);
+    }
+}
+
 @media (max-width: 1500px) {
     .board-body-task {
         flex-direction: column;

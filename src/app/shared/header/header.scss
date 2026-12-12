@@ -3,17 +3,15 @@
     justify-content: space-between;
     align-items: center;
     position: fixed;
-    left: 0;
-    right: 0;
-    top: 0;
+    inset: 0 0 auto;
     padding-left: 0;
-    height: 102px;
-    background-color: rgb(255, 255, 255);
-    box-shadow: 0 0 6px rgb(167, 167, 167);
+    height: var(--header-height);
+    background-color: var(--color-surface);
+    box-shadow: 0 0 6px #a7a7a7;
     z-index: 7;
 
     span {
-        font-size: 20px;
+        font-size: var(--font-size-md);
         margin-left: var(--content-left);
     }
 }
@@ -22,22 +20,26 @@
     display: none;
 }
 
-.menu-user {
+.menu-user,
+.language-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 56px;
-    width: 56px;
-    border-radius: 150px;
-    border: 3px solid rgb(41, 41, 41);
     cursor: pointer;
-    color: #29ABE2;
-    background-color: white;
-    font-size: 20px;
-    font-weight: 700;
+}
+
+.menu-user {
+    height: var(--button-height);
+    width: var(--button-height);
+    border-radius: var(--radius-circle);
+    border: 3px solid #292929;
+    color: var(--color-secondary);
+    background-color: var(--color-surface);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
 
     &:hover {
-        background-color: rgb(228, 228, 228);
+        background-color: #e4e4e4;
     }
 }
 
@@ -52,26 +54,22 @@
     img {
         height: 20px;
         border: 0;
-    }
 
-    img:hover {
-        height: 22px;
+        &:hover {
+            height: 22px;
+        }
     }
 }
 
 .language-switcher {
     .language-button {
-        display: flex;
-        justify-content: center;
-        align-items: center;
         gap: 6px;
-        padding: 8px;
+        padding: var(--spacing-sm);
         background-color: transparent;
         border: none;
-        color: #2A3647;
-        font-size: 16px;
-        font-weight: 500;
-        cursor: pointer;
+        color: var(--color-primary);
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-medium);
 
         img {
             width: 24px;
@@ -80,47 +78,38 @@
         }
 
         &:hover {
-            color: #29ABE2;
+            color: var(--color-secondary);
         }
     }
 }
 
-@media only screen and (max-width: 1030px) {
-    .menu {
-        img {
-            width: 64px;
-            margin-left: 40px;
-        }
-
-        .menu-help-img img {
-            width: 20px;
-            margin-left: 2px;
-
-            &:hover {
-                margin-left: 0;
-                width: 22px;
-                height: 22px;
-            }
-        }
-    }
-
+@media (max-width: 1030px) {
     .menu-joinlogo-handy {
         display: block;
+        width: 64px;
+        margin-left: 40px;
+    }
+
+    .menu-help-img img {
+        width: 20px;
+        margin-left: 2px;
+
+        &:hover {
+            margin-left: 0;
+            width: 22px;
+            height: 22px;
+        }
     }
 }
 
-@media only screen and (max-width: 700px) {
-    .menu {
-        height: 86px;
-    }
-
+@media (max-width: 700px) {
     .menu span {
         display: none;
     }
 
     .menu-joinlogo-handy {
-        width: 40px !important;
-        margin-left: 20px !important;
+        width: 40px;
+        margin-left: 20px;
     }
 
     .menu-user {
@@ -129,6 +118,6 @@
     }
 
     .open-menu {
-        top: 86px;
+        top: var(--header-height);
     }
 }

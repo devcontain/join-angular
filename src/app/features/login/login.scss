@@ -3,17 +3,22 @@
     min-height: 100dvh;
 }
 
-.login-page {
-    position: relative;
+.login-page,
+.login-content,
+.login-card {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
+}
+
+.login-page {
+    position: relative;
     min-height: 100dvh;
     width: 100%;
-    background-color: #f6f7f8;
+    background-color: var(--color-background);
     box-sizing: border-box;
-    padding: 140px 24px 100px;
+    padding: 140px var(--spacing-lg) 100px;
 }
 
 .join-logo {
@@ -37,30 +42,21 @@
 }
 
 .login-content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
     width: 100%;
-    gap: 16px;
+    gap: var(--spacing-md);
     animation: login-animation 1600ms ease-in-out both;
 }
 
 .login-card {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
     width: 652px;
     max-width: 100%;
-    padding: 48px 80px;
-    background-color: white;
-    border-radius: 30px;
+    padding: var(--spacing-xxl) 80px;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-xl);
     box-shadow: 0 0 14px rgba(0, 0, 0, 0.06);
     box-sizing: border-box;
 
     h1 {
-        font-size: 61px;
         margin: 0;
     }
 }
@@ -68,10 +64,10 @@
 .login-separator {
     width: 150px;
     height: 4px;
-    margin-top: 16px;
-    margin-bottom: 48px;
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-xxl);
     border-radius: 4px;
-    background-color: #29abe2;
+    background-color: var(--color-secondary);
 }
 
 .login-fields {
@@ -79,7 +75,7 @@
     flex-direction: column;
     width: 100%;
     max-width: 422px;
-    gap: 16px;
+    gap: var(--spacing-md);
 }
 
 .login-input {
@@ -87,27 +83,23 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    height: 50px;
+    height: var(--input-height);
     padding: 0 20px;
-    border: 1px solid #d1d1d1;
-    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
     box-sizing: border-box;
 
     &:focus-within {
-        border-color: #29abe2;
+        border-color: var(--color-secondary);
     }
 
-    input {
-        width: 100%;
+    .styled-input {
         min-width: 0;
+        height: 100%;
+        padding: 0;
         border: none;
-        outline: none;
         background-color: transparent;
-        font-size: 20px;
-
-        &::placeholder {
-            color: #d1d1d1;
-        }
+        font-size: var(--font-size-md);
     }
 
     img {
@@ -119,7 +111,7 @@
 
 .login-error {
     min-height: 48px;
-    font-size: 14px;
+    font-size: var(--font-size-sm);
     color: #ff8190;
 }
 
@@ -127,67 +119,67 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 32px;
-    margin-top: 24px;
+    gap: var(--spacing-xl);
+    margin-top: var(--spacing-lg);
 
     button {
+        height: auto;
         min-height: 48px;
-        padding: 10px 24px;
-        border-radius: 8px;
-        font-size: 20px;
-        font-weight: 700;
-        cursor: pointer;
+        padding: 10px var(--spacing-lg);
+        border-radius: var(--radius-sm);
+        font-size: var(--font-size-md);
+        font-weight: var(--font-weight-bold);
         transition: background-color 125ms, border-color 125ms, color 125ms;
+
+        &:hover {
+            box-shadow: none;
+        }
     }
 }
 
 .login-button {
-    background-color: #2a3647;
-    border: 1px solid #2a3647;
-    color: white;
+    border: 1px solid var(--color-primary);
 
     &:hover {
-        background-color: #29abe2;
-        border-color: #29abe2;
+        background-color: var(--color-secondary);
+        border-color: var(--color-secondary);
     }
 }
 
 .guest-button {
-    background-color: white;
-    border: 1px solid #2a3647;
-    color: #2a3647;
+    background-color: var(--color-surface);
 
     &:hover {
-        border-color: #29abe2;
-        color: #29abe2;
+        border: 1px solid var(--color-secondary);
+        color: var(--color-secondary);
     }
 }
 
 .login-demo-notice {
     text-align: center;
-    font-size: 16px;
+    font-size: var(--font-size-base);
     line-height: 1.5;
 
     p {
-        margin: 0 0 16px;
+        margin: 0 0 var(--spacing-md);
     }
 }
 
 .login-footer {
     position: absolute;
-    bottom: 32px;
+    bottom: var(--spacing-xl);
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 32px;
+    gap: var(--spacing-xl);
     animation: login-animation 1600ms ease-in-out both;
 
     a {
-        color: #a8a8a8;
+        color: var(--color-placeholder);
         text-decoration: none;
 
         &:hover {
-            color: #29abe2;
+            color: var(--color-secondary);
         }
     }
 }
@@ -226,17 +218,16 @@
 
 @media (max-width: 700px) {
     .login-page {
-        padding: 120px 24px 80px;
+        padding: 120px var(--spacing-lg) 80px;
         animation: background-animation 1600ms ease-in-out both;
     }
 
     .login-card {
         width: 396px;
-        padding: 32px;
-        border-radius: 30px;
+        padding: var(--spacing-xl);
 
         h1 {
-            font-size: 47px;
+            font-size: var(--font-size-h2);
         }
     }
 
@@ -247,7 +238,7 @@
 
     .login-buttons {
         flex-direction: column;
-        gap: 24px;
+        gap: var(--spacing-lg);
 
         button {
             width: 180px;
@@ -256,8 +247,8 @@
     }
 
     .join-logo {
-        top: 32px;
-        left: 32px;
+        top: var(--spacing-xl);
+        left: var(--spacing-xl);
         width: 64px;
 
         .logo-dark {
@@ -273,8 +264,8 @@
     }
 
     .login-footer {
-        bottom: 24px;
-        gap: 24px;
+        bottom: var(--spacing-lg);
+        gap: var(--spacing-lg);
     }
 
     @keyframes logo-animation {
@@ -288,8 +279,8 @@
         }
 
         100% {
-            top: 32px;
-            left: 32px;
+            top: var(--spacing-xl);
+            left: var(--spacing-xl);
             width: 64px;
             transform: translate(0, 0);
         }
@@ -299,11 +290,11 @@
 
         0%,
         30% {
-            background-color: #2a3647;
+            background-color: var(--color-primary);
         }
 
         100% {
-            background-color: #f6f7f8;
+            background-color: var(--color-background);
         }
     }
 
@@ -334,11 +325,11 @@
 
 @media (max-width: 380px) {
     .login-card {
-        padding: 24px 16px;
+        padding: var(--spacing-lg) var(--spacing-md);
     }
 
     .login-page {
-        padding-inline: 16px;
+        padding-inline: var(--spacing-md);
     }
 }
 

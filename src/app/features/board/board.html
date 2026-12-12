@@ -20,7 +20,7 @@
                 </button>
             </form>
 
-            <button type="button" class="add-task-button" (click)="openAddTask()">
+            <button type="button" class="add-task-button blue-button" (click)="openAddTask()">
                 {{ languageService.texts().board.addTask }} +
             </button>
         </div>
@@ -158,7 +158,8 @@
 @if (newTaskStatus(); as status) {
 <div class="add-task-overlay" (click)="closeAddTask()">
     <div class="add-task-modal" (click)="$event.stopPropagation()">
-        <app-task-form [status]="status" [isModal]="true" (closed)="closeAddTask()" />
+        <app-task-form class="custom-scrollbar stable-scrollbar" [status]="status" [isModal]="true"
+            (closed)="closeAddTask()" />
     </div>
 </div>
 }

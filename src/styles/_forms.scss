@@ -1,0 +1,123 @@
+.styled-input,
+.styled-textarea {
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-md);
+    background-color: var(--color-surface);
+
+    &:focus {
+        outline: none;
+        border-color: var(--color-focus);
+    }
+
+    &::placeholder {
+        color: var(--color-border);
+    }
+}
+
+.styled-input {
+    height: var(--input-height);
+    padding: 1px 20px;
+}
+
+.styled-textarea {
+    min-height: 162px;
+    padding: 20px;
+    resize: none;
+
+    &::-webkit-resizer {
+        display: none;
+    }
+}
+
+.focus-blue:focus {
+    outline: none;
+    border: 1px solid var(--color-focus) !important;
+}
+
+.input-with-button-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: var(--input-height);
+    box-sizing: border-box;
+    padding-right: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+
+    &:focus-within {
+        border-color: var(--color-focus);
+    }
+
+    >.styled-input {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        border: none;
+        background: transparent;
+
+        &:focus {
+            border: none !important;
+        }
+    }
+
+    >button,
+    .input-with-double-button button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        margin: 0;
+        border: none;
+        border-radius: var(--radius-circle);
+        background: transparent;
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--color-hover);
+        }
+    }
+}
+
+.input-with-double-button {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: var(--spacing-sm);
+}
+
+.required-header {
+    display: flex;
+}
+
+.required-field {
+    display: block;
+    box-sizing: border-box;
+    height: 29px;
+    padding-top: var(--spacing-sm);
+    font-size: var(--font-size-base);
+    font-weight: bolder;
+    color: var(--color-error);
+}
+
+@media (max-width: 450px) {
+
+    .styled-input,
+    .styled-textarea {
+        font-size: var(--font-size-base);
+    }
+
+    .styled-input {
+        padding: 1px 12px;
+    }
+
+    .input-with-button-wrapper {
+        padding-right: var(--spacing-sm);
+    }
+}

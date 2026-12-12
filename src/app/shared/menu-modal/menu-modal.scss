@@ -10,12 +10,11 @@
     flex-direction: column;
     position: absolute;
     right: 30px;
-    top: 102px;
+    top: var(--header-height);
     width: 160px;
     height: 156px;
-
-    background-color: rgb(42, 54, 71);
-    border-radius: 20px 0 20px 20px;
+    background-color: var(--color-primary);
+    border-radius: var(--radius-lg) 0 var(--radius-lg) var(--radius-lg);
     animation: open-menu-animation 0.5s;
 
     a,
@@ -26,26 +25,25 @@
         width: 100%;
         flex: 1;
         padding-left: 30px;
-
         background-color: transparent;
-        color: white;
+        color: var(--color-surface);
         text-decoration: none;
         border: none;
         text-align: left;
         cursor: pointer;
 
         &:hover {
-            background-color: rgb(47, 71, 102);
+            background-color: var(--color-primary-hover);
         }
     }
 }
 
 .open-menu-up {
-    border-radius: 20px 0 0 0;
+    border-radius: var(--radius-lg) 0 0 0;
 }
 
 .open-menu-down {
-    border-radius: 0 0 20px 20px;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
 
 @keyframes open-menu-animation {
@@ -55,11 +53,5 @@
 
     to {
         opacity: 1;
-    }
-}
-
-@media only screen and (max-width: 700px) {
-    .open-menu {
-        top: 86px;
     }
 }

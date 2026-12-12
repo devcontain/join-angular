@@ -3,12 +3,12 @@
         (click)="$event.stopPropagation()">
         <div class="task-modal-header">
             <span class="task-category">{{ task().category }}</span>
-            <button type="button" class="close-button" aria-label="Close task" (click)="closeModal()">
+            <button type="button" class="close-button icon-button" aria-label="Close task" (click)="closeModal()">
                 <img src="assets/images/close.png" alt="" />
             </button>
         </div>
 
-        <div class="task-modal-content">
+        <div class="task-modal-content custom-scrollbar">
             <h1 id="task-title">{{ task().title }}</h1>
 
             <p class="task-description">{{ task().description }}</p>
@@ -32,7 +32,7 @@
                 <div class="assigned-contacts">
                     @for (contact of task().contacts; track contact.id) {
                     <div class="assigned-contact">
-                        <span class="contact-avatar" [style.backgroundColor]="contact.color">
+                        <span class="contact-avatar profile-badge" [style.backgroundColor]="contact.color">
                             {{ contact.firstname.charAt(0) }}{{ contact.lastname.charAt(0) }}
                         </span>
                         <span>{{ contact.firstname }} {{ contact.lastname }}</span>

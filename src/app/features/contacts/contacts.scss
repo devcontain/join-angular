@@ -6,19 +6,15 @@
     }
 }
 
-.dnone {
-    display: none !important;
-}
-
 main.contacts {
     position: absolute;
-    top: 102px;
-    left: 223px;
+    top: var(--header-height);
+    left: var(--sidebar-width);
     display: flex;
-    width: calc(100% - 223px);
-    height: calc(100vh - 102px);
+    width: calc(100% - var(--sidebar-width));
+    height: calc(100vh - var(--header-height));
     /*     overflow: hidden; */
-    font-size: 20px;
+    font-size: var(--font-size-md);
 }
 
 .contact-list-box,
@@ -33,12 +29,11 @@ main.contacts {
     width: 456px;
     height: 100%;
     min-height: 0;
-    background-color: #fff;
+    background-color: var(--color-surface);
     box-shadow: 4px 0 6px rgba(0, 0, 0, 0.08);
 }
 
 .add-contact-button-box,
-.add-contact-button-box button,
 .contact-avatar,
 .go-back-button,
 #contact-added-notification {
@@ -50,23 +45,15 @@ main.contacts {
     flex-shrink: 0;
     padding: 22.5px 0;
 
-    button {
+    .blue-button {
         display: flex;
-        align-items: center;
-        gap: 16px;
+        gap: var(--spacing-md);
         width: 352px;
-        height: 56px;
         padding: 0;
-        border: none;
-        border-radius: 10px;
-        background-color: #2a3647;
-        color: #fff;
-        cursor: pointer;
-        transition: background-color 100ms ease-in-out;
+        transition: background-color var(--transition-fast);
 
         span {
-            font-size: 21px;
-            font-weight: 700;
+            font-weight: var(--font-weight-bold);
         }
 
         img {
@@ -75,12 +62,7 @@ main.contacts {
         }
 
         &:hover {
-            background-color: #29abe2;
-            box-shadow: 0 4px 4px #d1d1d1;
-        }
-
-        &:active {
-            background-color: #091931;
+            background-color: var(--color-secondary);
         }
     }
 }
@@ -109,9 +91,9 @@ main.contacts {
     height: 58px;
     margin: 0 52px 8px;
     padding-left: 36px;
-    border-bottom: 2px solid #d1d1d1;
-    color: #000;
-    font-size: 20px;
+    border-bottom: 2px solid var(--color-border);
+    color: var(--color-text);
+    font-size: var(--font-size-md);
 }
 
 .contact-card {
@@ -121,35 +103,35 @@ main.contacts {
     margin: 0 52px 2px;
     padding: 15px 24px;
     border: none;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background-color: transparent;
     text-align: left;
     cursor: pointer;
-    transition: background-color 100ms ease-in-out;
+    transition: background-color var(--transition-fast);
 
     &:hover {
-        background-color: #eee;
+        background-color: var(--color-hover);
     }
 
     &.selected {
-        background-color: #2a3647;
-        color: #fff;
+        background-color: var(--color-primary);
+        color: var(--color-surface);
 
         &:hover {
-            background-color: #091931;
+            background-color: var(--color-active);
         }
     }
 }
 
 .contact-avatar {
     flex-shrink: 0;
-    width: 42px;
-    height: 42px;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 400;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    border: 2px solid var(--color-surface);
+    border-radius: var(--radius-circle);
+    color: var(--color-surface);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-normal);
 }
 
 .contact-info {
@@ -164,19 +146,19 @@ main.contacts {
 
 .profile-fullname {
     color: inherit;
-    font-size: 20px;
-    font-weight: 400;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-normal);
 }
 
 .contact-email {
-    color: #007cee;
-    font-size: 16px;
+    color: var(--color-link);
+    font-size: var(--font-size-base);
 }
 
 .contact-detail {
     flex: 1;
     min-width: 0;
-    padding: 5% 24px 0 5%;
+    padding: 5% var(--spacing-lg) 0 5%;
 }
 
 .contact-detail-head-wrapper {
@@ -184,25 +166,23 @@ main.contacts {
 }
 
 .contact-detail-head {
-    font-size: 27px;
+    font-size: var(--font-size-xl);
 
     h1 {
         margin: 0;
-        color: #000;
-        font-size: 61px;
-        font-weight: 700;
+        color: var(--color-text);
     }
 
     span {
-        font-size: 27px;
-        font-weight: 400;
+        font-size: inherit;
+        font-weight: var(--font-weight-normal);
     }
 }
 
 .seperator-vertical-blue,
 .seperator-horizontal-blue {
     border-radius: 6px;
-    background-color: #29abe2;
+    background-color: var(--color-secondary);
 }
 
 .seperator-vertical-blue {
@@ -222,7 +202,7 @@ main.contacts {
     margin-top: 19px;
     padding: 0;
     border: none;
-    border-radius: 50%;
+    border-radius: var(--radius-circle);
     background-color: transparent;
     cursor: pointer;
 
@@ -231,33 +211,32 @@ main.contacts {
     }
 
     &:hover {
-        background-color: #eee;
+        background-color: var(--color-hover);
     }
 }
 
 .contact-detail-box {
     min-width: 0;
-    margin-top: 32px;
-    color: #000;
+    margin-top: var(--spacing-xl);
+    color: var(--color-text);
 
     >h3 {
         min-height: 74px;
         margin: 0;
-        font-size: 20px;
-        font-weight: 400;
+        font-size: var(--font-size-md);
     }
 }
 
 .contact-detail-profile {
     gap: 54px;
-    margin-bottom: 24px;
+    margin-bottom: var(--spacing-lg);
 
     .contact-avatar {
         width: 114px;
         height: 114px;
         border-width: 3px;
-        font-size: 47px;
-        font-weight: 500;
+        font-size: var(--font-size-h2);
+        font-weight: var(--font-weight-medium);
         box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
     }
 }
@@ -267,32 +246,30 @@ main.contacts {
 
     h2 {
         margin: 0;
-        font-size: 47px;
-        font-weight: 500;
         overflow-wrap: anywhere;
     }
 }
 
 .profile-buttons {
-    gap: 16px;
-    margin-top: 8px;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
 
     button {
-        gap: 8px;
+        gap: var(--spacing-sm);
         padding: 0;
         border: none;
         background: transparent;
-        font-size: 16px;
+        font-size: var(--font-size-base);
         cursor: pointer;
 
         img {
             width: 24px;
             height: 24px;
-            color: #29abe2;
+            color: var(--color-secondary);
         }
 
         &:hover {
-            color: #29abe2;
+            color: var(--color-secondary);
         }
     }
 }
@@ -300,15 +277,15 @@ main.contacts {
 .contact-detail-information {
     align-items: flex-start;
     gap: 15px;
-    font-size: 16px;
+    font-size: var(--font-size-base);
 
     strong {
         margin-top: 12px;
-        font-weight: 700;
+        font-weight: var(--font-weight-bold);
     }
 
     a {
-        color: #007cee;
+        color: var(--color-link);
         text-decoration: none;
         overflow-wrap: anywhere;
 
@@ -317,7 +294,7 @@ main.contacts {
         }
 
         &[href^='tel:'] {
-            color: #000;
+            color: var(--color-text);
         }
     }
 }
@@ -334,10 +311,10 @@ main.contacts {
     align-items: center;
     width: 326px;
     height: 74px;
-    border-radius: 20px;
-    background-color: #2a3647;
-    color: #fff;
-    font-size: 20px;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-size: var(--font-size-md);
     z-index: 500;
 }
 
@@ -356,13 +333,6 @@ main.contacts {
     }
 }
 
-@media (max-width: 1300px) {
-    main.contacts {
-        left: 104px;
-        width: calc(100% - 104px);
-    }
-}
-
 @media (max-width: 1200px) {
     .contact-detail-head-wrapper {
         display: flex;
@@ -372,15 +342,11 @@ main.contacts {
     .contact-detail-head {
         flex-direction: column;
         align-items: flex-start;
-        gap: 16px;
-        font-size: 20px;
+        gap: var(--spacing-md);
+        font-size: var(--font-size-md);
 
         h1 {
-            font-size: 47px;
-        }
-
-        span {
-            font-size: 20px;
+            font-size: var(--font-size-h2);
         }
     }
 
@@ -392,16 +358,16 @@ main.contacts {
         display: block;
         width: 90px;
         height: 3px;
-        margin: 8px 0;
+        margin: var(--spacing-sm) 0;
     }
 
     .contact-detail-profile {
-        gap: 16px;
+        gap: var(--spacing-md);
 
         .contact-avatar {
             width: 76px;
             height: 76px;
-            font-size: 27px;
+            font-size: var(--font-size-xl);
         }
     }
 
@@ -412,8 +378,6 @@ main.contacts {
 
 @media (max-width: 1030px) {
     main.contacts {
-        left: 0;
-        width: 100%;
         height: calc(100vh - 166px);
     }
 }
@@ -435,31 +399,17 @@ main.contacts {
     }
 
     .go-back-button {
-        margin-right: 16px;
+        margin-right: var(--spacing-md);
     }
 
     .open-menu-button-box:not(.dnone) {
         position: fixed;
-        right: 16px;
+        right: var(--spacing-md);
         bottom: 112px;
         display: block;
-        width: 56px;
-        height: 56px;
+        width: var(--button-height);
+        height: var(--button-height);
         z-index: 10;
-
-        button {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 56px;
-            height: 56px;
-            padding: 0;
-            border: none;
-            border-radius: 50%;
-            background-color: #2a3647;
-            box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
-            cursor: pointer;
-        }
 
         img {
             width: 32px;
@@ -468,27 +418,21 @@ main.contacts {
     }
 }
 
-@media (max-width: 700px) {
-    main.contacts {
-        top: 85px;
-    }
-}
-
 @media (max-width: 500px) {
     .add-contact-button-box {
         position: fixed;
-        right: 16px;
+        right: var(--spacing-md);
         bottom: 112px;
-        width: 56px;
-        height: 56px;
+        width: var(--button-height);
+        height: var(--button-height);
         padding: 0;
         z-index: 10;
 
-        button {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+        .blue-button {
+            width: var(--button-height);
+            height: var(--button-height);
+            border-radius: var(--radius-circle);
+            box-shadow: var(--shadow-floating);
 
             span {
                 display: none;
@@ -497,15 +441,15 @@ main.contacts {
     }
 
     .contact-separator {
-        margin: 0 16px 8px;
+        margin: 0 var(--spacing-md) 8px;
     }
 
     .contact-card {
-        gap: 16px;
+        gap: var(--spacing-md);
         width: calc(100% - 32px);
         min-height: 64px;
-        margin: 0 16px 2px;
-        padding: 8px;
+        margin: 0 var(--spacing-md) 2px;
+        padding: var(--spacing-sm);
     }
 
     .contact-info {
@@ -513,19 +457,19 @@ main.contacts {
     }
 
     .profile-fullname {
-        font-size: 16px;
+        font-size: var(--font-size-base);
     }
 
     .contact-email {
-        font-size: 14px;
+        font-size: var(--font-size-sm);
     }
 
     .contact-detail {
-        padding: 24px 16px;
+        padding: var(--spacing-lg) var(--spacing-md);
     }
 
     .contact-detail-head {
-        gap: 8px;
+        gap: var(--spacing-sm);
 
         h1 {
             font-size: 40px;
@@ -537,7 +481,7 @@ main.contacts {
     }
 
     .contact-detail-box {
-        margin-top: 16px;
+        margin-top: var(--spacing-md);
 
         >h3 {
             min-height: 48px;
@@ -547,7 +491,7 @@ main.contacts {
     .contact-detail-profile {
         flex-direction: column;
         align-items: flex-start;
-        margin-bottom: 16px;
+        margin-bottom: var(--spacing-md);
     }
 
     .contact-detail-name h2 {

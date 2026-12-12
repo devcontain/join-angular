@@ -18,45 +18,37 @@
     display: flex;
     flex-direction: column;
     width: 525px;
-    max-width: calc(100vw - 32px);
-    max-height: calc(100dvh - 48px);
-    padding: 48px 40px;
-    border-radius: 30px;
-    background: #fff;
+    max-width: calc(100vw - 2 * var(--spacing-md));
+    max-height: calc(100dvh - var(--spacing-xxl));
+    padding: var(--spacing-xxl) 40px;
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
     box-sizing: border-box;
     overflow: hidden;
 }
 
-.task-modal-header {
+.task-modal-header,
+.task-modal-footer {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     flex-shrink: 0;
 }
 
+.task-modal-header {
+    justify-content: space-between;
+}
+
 .task-category {
-    padding: 4px 16px;
-    border-radius: 8px;
-    background: #1fd7c1;
-    color: #fff;
-    font-size: 16px;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    background: var(--color-technical-task);
+    color: var(--color-surface);
+    font-size: var(--font-size-base);
 }
 
 .close-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     width: 32px;
     height: 32px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-
-    &:hover {
-        background: #eeeeee;
-    }
 
     img {
         width: 24px;
@@ -67,53 +59,61 @@
 .task-modal-content {
     flex: 1;
     min-height: 0;
-    margin-top: 32px;
+    margin-top: var(--spacing-xl);
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: #a8a8a8 transparent;
+    scrollbar-color: var(--color-placeholder) transparent;
 
     h1 {
-        margin: 0 0 24px;
-        font-size: 61px;
-        font-weight: 700;
+        margin: 0 0 var(--spacing-lg);
         line-height: 1.15;
         overflow-wrap: anywhere;
     }
 }
 
+.task-description,
+.task-info,
+.task-assigned>span,
+.task-subtasks>span {
+    font-size: var(--font-size-md);
+}
+
 .task-description {
-    margin: 0 0 24px;
-    font-size: 20px;
+    margin: 0 0 var(--spacing-lg);
     line-height: 1.25;
 }
 
-.task-info {
+.task-info,
+.task-priority,
+.assigned-contact,
+.subtask {
     display: flex;
     align-items: center;
-    gap: 24px;
-    margin-bottom: 24px;
-    font-size: 20px;
+}
+
+.task-info {
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
 
     >span:first-child {
-        color: #42526e;
+        color: var(--color-text-secondary);
     }
 }
 
 .task-priority {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    gap: var(--spacing-sm);
+}
+
+.task-assigned {
+    margin-bottom: var(--spacing-lg);
 }
 
 .task-assigned,
 .task-subtasks {
-    margin-bottom: 24px;
-
     >span {
         display: block;
-        margin-bottom: 16px;
-        color: #42526e;
-        font-size: 20px;
+        margin-bottom: var(--spacing-md);
+        color: var(--color-text-secondary);
     }
 }
 
@@ -124,42 +124,28 @@
 }
 
 .assigned-contact {
-    display: flex;
-    align-items: center;
     gap: 12px;
-    padding-left: 8px;
-    font-size: 16px;
+    padding-left: var(--spacing-sm);
+    font-size: var(--font-size-base);
 }
 
 .contact-avatar {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     width: 40px;
     height: 40px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #6e52ff;
-    color: #fff;
-    font-size: 12px;
-}
-
-.task-subtasks {
-    margin-bottom: 0;
+    border: none;
+    background-color: #6e52ff;
 }
 
 .subtask {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+    gap: var(--spacing-md);
     width: fit-content;
-    padding: 4px 8px 4px 32px;
-    border-radius: 8px;
-    font-size: 16px;
+    padding: var(--spacing-xs) var(--spacing-sm) var(--spacing-xs) var(--spacing-xl);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
     cursor: pointer;
 
     &:hover {
-        background: #eeeeee;
+        background: var(--color-hover);
     }
 
     input {
@@ -167,30 +153,27 @@
         height: 18px;
         margin: 0;
         cursor: pointer;
-        accent-color: #2a3647;
+        accent-color: var(--color-primary);
     }
 }
 
 .task-modal-footer {
-    display: flex;
     justify-content: flex-end;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-    padding-top: 24px;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-lg);
 
     button {
         display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 4px;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-xs);
         border: none;
         background: transparent;
-        font-size: 16px;
+        font-size: var(--font-size-base);
         cursor: pointer;
 
         &:hover {
-            color: #29abe2;
+            color: var(--color-secondary);
         }
 
         img {
@@ -203,18 +186,18 @@
 .separator {
     width: 1px;
     height: 24px;
-    background: #d1d1d1;
+    background: var(--color-border);
 }
 
 @media (max-width: 600px) {
     .task-modal {
-        width: calc(100vw - 32px);
-        max-height: calc(100dvh - 32px);
-        padding: 32px 24px;
+        width: calc(100vw - 2 * var(--spacing-md));
+        max-height: calc(100dvh - var(--spacing-xl));
+        padding: var(--spacing-xl) var(--spacing-lg);
     }
 
     .task-modal-content {
-        margin-top: 24px;
+        margin-top: var(--spacing-lg);
 
         h1 {
             font-size: clamp(32px, 8vw, 48px);
@@ -225,10 +208,10 @@
     .task-info,
     .task-assigned>span,
     .task-subtasks>span {
-        font-size: 16px;
+        font-size: var(--font-size-base);
     }
 
     .task-modal-footer {
-        padding-top: 16px;
+        padding-top: var(--spacing-md);
     }
 }

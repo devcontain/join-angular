@@ -9,22 +9,26 @@
             <div class="login-separator"></div>
             <div class="login-fields">
                 <div class="login-input">
-                    <input type="email" [placeholder]="languageService.texts().login.email" name="email"
-                        [attr.aria-label]="languageService.texts().login.email" autocomplete="username" required>
+                    <input class="styled-input" type="email" [placeholder]="languageService.texts().login.email"
+                        name="email" [attr.aria-label]="languageService.texts().login.email" autocomplete="username"
+                        required>
                     <img src="assets/images/mail.svg" alt="">
                 </div>
                 <div class="login-input">
-                    <input type="password" [placeholder]="languageService.texts().login.password" name="password"
-                        [attr.aria-label]="languageService.texts().login.password" autocomplete="current-password"
-                        required>
+                    <input class="styled-input" type="password" [placeholder]="languageService.texts().login.password"
+                        name="password" [attr.aria-label]="languageService.texts().login.password"
+                        autocomplete="current-password" required>
                     <img src="assets/images/register_lock.png" alt="">
                 </div>
                 <div class="login-error" role="alert"></div>
             </div>
             <div class="login-buttons">
-                <button type="submit" class="login-button">{{ languageService.texts().login.title }}</button>
-                <button type="button" class="guest-button" (click)="guestLogin()">{{
-                    languageService.texts().login.guestLogin }}</button>
+                <button type="submit" class="login-button blue-button">
+                    {{ languageService.texts().login.title }}
+                </button>
+                <button type="button" class="guest-button white-button" (click)="guestLogin()">
+                    {{ languageService.texts().login.guestLogin }}
+                </button>
             </div>
         </form>
         <!--         <div class="login-demo-notice">

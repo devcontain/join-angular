@@ -1,0 +1,70 @@
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+.dnone {
+    display: none !important;
+}
+
+.invisible {
+    visibility: hidden;
+}
+
+h1 {
+    font-size: var(--font-size-h1);
+    font-weight: var(--font-weight-bold);
+}
+
+h2 {
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-medium);
+}
+
+h3 {
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-normal);
+}
+
+.custom-scrollbar {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+
+    &::-webkit-scrollbar {
+        width: var(--scrollbar-width);
+        height: var(--scrollbar-width);
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: var(--color-placeholder);
+        border-radius: var(--radius-md);
+    }
+
+    &::-webkit-scrollbar-button {
+        display: none;
+    }
+}
+
+.stable-scrollbar {
+    scrollbar-gutter: stable;
+}
+
+.profile-badge {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    height: var(--avatar-size);
+    width: var(--avatar-size);
+    background-color: var(--color-text);
+    color: var(--color-surface);
+    font-size: var(--font-size-xs);
+    border: 2px solid var(--color-surface);
+    box-sizing: border-box;
+    border-radius: var(--radius-circle);
+}

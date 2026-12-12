@@ -19,7 +19,7 @@
                 <div class="add-task-description">
                     <h3>{{ languageService.texts().taskForm.description }}</h3>
                     <div class="textarea-wrapper">
-                        <textarea class="textarea focus-blue"
+                        <textarea class="textarea styled-textarea focus-blue"
                             [placeholder]="languageService.texts().taskForm.descriptionPlaceholder" spellcheck="false"
                             name="description" [(ngModel)]="description"></textarea>
                     </div>
@@ -177,7 +177,7 @@
                         }
                     </div>
 
-                    <div class="selected-subtasks">
+                    <div class="selected-subtasks custom-scrollbar stable-scrollbar">
                         @for (subtask of subtasks(); track $index) {
                         <div class="subtask-entry" [class.editing]="editingSubtaskIndex() === $index">
 

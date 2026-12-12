@@ -1,0 +1,94 @@
+.white-button,
+.blue-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: var(--button-height);
+    padding: 0 var(--spacing-md);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    white-space: nowrap;
+
+    span {
+        font-size: inherit;
+        color: inherit;
+    }
+
+    &:hover {
+        box-shadow: var(--shadow-hover);
+    }
+}
+
+.white-button {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    font-size: var(--font-size-md);
+
+    &:hover {
+        border: 2px solid var(--color-focus);
+        color: var(--color-focus);
+    }
+
+    &:active {
+        border-color: var(--color-active);
+        color: var(--color-active);
+    }
+}
+
+.blue-button {
+    background-color: var(--color-primary);
+    border: none;
+    color: var(--color-surface);
+    font-size: var(--font-size-lg);
+
+    &:hover {
+        background-color: var(--color-focus);
+    }
+
+    &:active {
+        background-color: var(--color-active);
+    }
+}
+
+.icon-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-circle);
+    background-color: transparent;
+    cursor: pointer;
+    transition: var(--transition-fast);
+
+    &:hover {
+        background-color: var(--color-hover);
+    }
+}
+
+.floating-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: var(--button-height);
+    height: var(--button-height);
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-circle);
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    box-shadow: var(--shadow-floating);
+    cursor: pointer;
+    transition: var(--transition-fast);
+
+    &:hover {
+        background-color: var(--color-secondary);
+    }
+
+    &:active {
+        background-color: var(--color-active);
+    }
+}

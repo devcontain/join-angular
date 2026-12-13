@@ -11,7 +11,11 @@
 }
 
 @media (min-width: 1031px) {
-    .authenticated-layout:has(app-board) {
+
+    .authenticated-layout:has(app-board),
+    .authenticated-layout:has(app-help),
+    .authenticated-layout:has(app-legal-notice),
+    .authenticated-layout:has(app-privacy-policy) {
         position: fixed;
         top: var(--header-height);
         bottom: 0;

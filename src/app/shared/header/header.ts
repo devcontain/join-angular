@@ -27,28 +27,33 @@ export class Header {
         event instanceof NavigationError
       ),
       takeUntilDestroyed()
-    ).subscribe(event => {
+    ).subscribe(event => this.handleNavigationEvent(event));
+  }
 
-      if (event instanceof NavigationEnd) {
-        const url = event.urlAfterRedirects.split(/[?#]/)[0];
+  private handleNavigationEvent(event: unknown): void {
+    if (event instanceof NavigationEnd) {
+      this.handleNavigationEnd(event);
+    }
 
-        if ([
-          '/privacy-policy',
-          '/legal-notice',
-          '/login'
-        ].includes(url)) {
-          this.menu.closeMenu();
-        }
-      }
+    if (event instanceof NavigationCancel) {
+      console.error('Navigation abgebrochen:', event.reason);
+    }
 
-      if (event instanceof NavigationCancel) {
-        console.error('Navigation abgebrochen:', event.reason);
-      }
+    if (event instanceof NavigationError) {
+      console.error('Navigation fehlgeschlagen:', event.error);
+    }
+  }
 
-      if (event instanceof NavigationError) {
-        console.error('Navigation fehlgeschlagen:', event.error);
-      }
-    });
+  private handleNavigationEnd(event: NavigationEnd): void {
+    const url = event.urlAfterRedirects.split(/[?#]/)[0];
+
+    if ([
+      '/privacy-policy',
+      '/legal-notice',
+      '/login'
+    ].includes(url)) {
+      this.menu.closeMenu();
+    }
   }
 
   toggleLanguage(): void {

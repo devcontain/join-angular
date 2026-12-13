@@ -7,6 +7,7 @@ import { Task as TaskModel } from '../../models/task-models';
 import { Task as TaskService, TaskStatus } from '../../core/services/task-service';
 import { Router } from '@angular/router';
 import { LanguageService } from '../../core/services/language-service';
+import { IdService } from '../../core/services/id-service';
 
 @Component({
   imports: [FormsModule],
@@ -17,6 +18,7 @@ import { LanguageService } from '../../core/services/language-service';
 export class TaskForm implements OnInit {
   readonly taskService = inject(TaskService);
   private readonly router = inject(Router);
+  private readonly idService = inject(IdService);
   readonly languageService = inject(LanguageService);
 
   readonly title = signal('');
@@ -118,7 +120,7 @@ export class TaskForm implements OnInit {
     this.subtasks.update(tasks => [
       ...tasks,
       {
-        id: Math.max(-1, ...tasks.map(task => task.id)) + 1,
+        id: this.idService.generateId(tasks.map(task => task.id)),
         name: title,
         isChecked: false
       }
@@ -224,7 +226,7 @@ export class TaskForm implements OnInit {
 
   getTaskData(): TaskModel {
     return {
-      id: this.editTask()?.id ?? Date.now(),
+      id: this.editTask()?.id ?? this.taskService.generateTaskId(),
       title: this.title().trim(),
       description: this.description().trim(),
       date: this.dueDate(),
@@ -240,22 +242,7 @@ export class TaskForm implements OnInit {
 
     this.formSubmitted.set(true);
 
-    const isValid =
-      this.isTitleValid() &&
-      this.isDueDateValid(this.dueDate()) &&
-      this.isCategoryValid();
-
-    if (!isValid) return;
-
-    if (this.editingSubtaskIndex() !== null) {
-      if (!this.editingSubtaskTitle().trim()) return;
-
-      this.saveEditedSubtask();
-    }
-
-    if (this.subtaskInput().trim()) {
-      this.confirmSubtask();
-    }
+    if (!this.isFormValid() || !this.prepareSubtasks()) return;
 
     const task = this.getTaskData();
 
@@ -265,19 +252,45 @@ export class TaskForm implements OnInit {
       return;
     }
 
+    this.addNewTask(task);
+  }
+
+  private isFormValid(): boolean {
+    return this.isTitleValid() &&
+      this.isDueDateValid(this.dueDate()) &&
+      this.isCategoryValid();
+  }
+
+  private prepareSubtasks(): boolean {
+    if (this.editingSubtaskIndex() !== null) {
+      if (!this.editingSubtaskTitle().trim()) return false;
+
+      this.saveEditedSubtask();
+    }
+
+    if (this.subtaskInput().trim()) {
+      this.confirmSubtask();
+    }
+
+    return true;
+  }
+
+  private addNewTask(task: TaskModel): void {
     this.taskService.addTask(task, this.status());
     this.clearForm();
     this.taskCreated.set(true);
 
-    setTimeout(() => {
-      this.taskCreated.set(false);
+    setTimeout(() => this.finishTaskCreation(), 1500);
+  }
 
-      if (this.isModal()) {
-        this.closed.emit();
-      } else {
-        this.router.navigate(['/board']);
-      }
-    }, 1500);
+  private finishTaskCreation(): void {
+    this.taskCreated.set(false);
+
+    if (this.isModal()) {
+      this.closed.emit();
+    } else {
+      this.router.navigate(['/board']);
+    }
   }
 
   closeForm(): void {

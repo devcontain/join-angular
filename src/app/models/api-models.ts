@@ -6,7 +6,6 @@ export interface UserData {
     tasksinprogress: Task[];
     awaitingfeedback: Task[];
     done: Task[];
-    Urgent: Task[];
     contacts: Contact[];
 }
 

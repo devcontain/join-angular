@@ -1,6 +1,7 @@
 import { Component, input, output, inject } from '@angular/core';
 import { Contact as ContactModel } from '../../../models/contact-models';
 import { LanguageService } from '../../../core/services/language-service';
+import { Contact as ContactService } from '../../../core/services/contact-service';
 
 @Component({
   imports: [],
@@ -9,6 +10,8 @@ import { LanguageService } from '../../../core/services/language-service';
   templateUrl: './contact-modal.html',
 })
 export class ContactModal {
+  private readonly contactService = inject(ContactService);
+
   readonly contact = input<ContactModel | null>(null);
   readonly isCreating = input(false);
 
@@ -38,7 +41,7 @@ export class ContactModal {
     const contact = this.isCreating() ? null : this.contact();
 
     this.save.emit({
-      id: contact?.id ?? Date.now(),
+      id: contact?.id ?? this.contactService.generateContactId(),
       firstname,
       lastname: lastname.join(' '),
       email: email.trim(),

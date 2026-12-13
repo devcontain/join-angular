@@ -94,27 +94,68 @@ export class LanguageService {
         if (value == null) return '';
         if (this.currentLanguage() === 'en') return value;
 
-        const months = ['January', 'February', 'March', 'April', 'May', 'June',
-            'July', 'August', 'September', 'October', 'November', 'December'];
+        const parts = this.parseDateParts(value);
+
+        if (!parts) return this.summaryLabel(value);
+
+        const { year, month, day } = parts;
+        const date = new Date(year, month, day);
+
+        if (!this.isValidDate(date, year, month, day)) return value;
+
+        return new Intl.DateTimeFormat('de-DE', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        }).format(date);
+    }
+
+    private parseDateParts(value: string): {
+        year: number;
+        month: number;
+        day: number;
+    } | null {
         const monthFirst = value.trim().match(/^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/);
         const dayFirst = value.trim().match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+
         const monthName = monthFirst?.[1] ?? dayFirst?.[2];
         const day = Number(monthFirst?.[2] ?? dayFirst?.[1]);
         const year = Number(monthFirst?.[3] ?? dayFirst?.[3]);
-        const month = monthName ? months.findIndex(name =>
-            name.toLowerCase() === monthName.toLowerCase() ||
-            name.slice(0, 3).toLowerCase() === monthName.toLowerCase()
-        ) : -1;
+        const month = this.getMonthIndex(monthName);
 
         if (month < 0 || !Number.isInteger(day) || !Number.isInteger(year)) {
-            return this.summaryLabel(value);
+            return null;
         }
 
-        const date = new Date(year, month, day);
-        if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) return value;
+        return { year, month, day };
+    }
 
-        return new Intl.DateTimeFormat('de-DE', {
-            day: 'numeric', month: 'long', year: 'numeric'
-        }).format(date);
+    private getMonthIndex(monthName: string | undefined): number {
+        if (!monthName) return -1;
+
+        const months = [
+            'January', 'February', 'March',
+            'April', 'May', 'June',
+            'July', 'August', 'September',
+            'October', 'November', 'December'
+        ];
+
+        const name = monthName.toLowerCase();
+
+        return months.findIndex(month =>
+            month.toLowerCase() === name ||
+            month.slice(0, 3).toLowerCase() === name
+        );
+    }
+
+    private isValidDate(
+        date: Date,
+        year: number,
+        month: number,
+        day: number
+    ): boolean {
+        return date.getFullYear() === year &&
+            date.getMonth() === month &&
+            date.getDate() === day;
     }
 }

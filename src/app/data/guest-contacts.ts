@@ -1,5 +1,6 @@
+import { Contact } from '../models/contact-models';
 
-export const contacts = [
+export const contacts: Contact[] = [
     {
         id: 1,
         firstname: 'Sofia',

@@ -10,3 +10,13 @@
 <div class="page-container" [class.authenticated-layout]="!isLoginPage()">
     <router-outlet />
 </div>
+@if (userDataService.hasSaveError()) {
+<div class="data-save-error" role="alert">
+    <span>{{ languageService.texts().data.saveError }}</span>
+
+    <button type="button" class="blue-button" [disabled]="userDataService.isSaving()"
+        (click)="userDataService.flushChanges()">
+        {{ languageService.texts().data.retry }}
+    </button>
+</div>
+}

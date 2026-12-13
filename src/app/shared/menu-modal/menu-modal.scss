@@ -42,3 +42,14 @@
 .open-menu-down {
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }
+
+.open-menu:has(.logout-error) {
+    height: auto;
+    min-height: 156px;
+}
+
+.logout-error {
+    padding: var(--spacing-sm);
+    color: var(--color-surface);
+    font-size: var(--font-size-xs);
+}

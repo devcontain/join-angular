@@ -8,7 +8,6 @@ import { Directive, ElementRef, inject, output } from '@angular/core';
 })
 export class ClickOutside {
     private readonly element = inject(ElementRef<HTMLElement>);
-
     readonly outsideClick = output<void>();
 
     onDocumentClick(event: MouseEvent): void {

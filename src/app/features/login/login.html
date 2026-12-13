@@ -3,34 +3,48 @@
         <img class="logo-dark" src="assets/images/join-register.png" alt="Join">
         <img class="logo-light" src="assets/images/Join.png" alt="">
     </div>
+
     <div class="login-content">
-        <form class="login-card">
+        <form class="login-card" (submit)="$event.preventDefault(); login(emailInput.value, passwordInput.value)">
             <h1>{{ languageService.texts().login.title }}</h1>
+
             <div class="login-separator"></div>
+
             <div class="login-fields">
                 <div class="login-input">
                     <input class="styled-input" type="email" [placeholder]="languageService.texts().login.email"
                         name="email" [attr.aria-label]="languageService.texts().login.email" autocomplete="username"
-                        required>
+                        #emailInput required>
                     <img src="assets/images/mail.svg" alt="">
                 </div>
+
                 <div class="login-input">
                     <input class="styled-input" type="password" [placeholder]="languageService.texts().login.password"
                         name="password" [attr.aria-label]="languageService.texts().login.password"
-                        autocomplete="current-password" required>
+                        autocomplete="current-password" #passwordInput required>
                     <img src="assets/images/register_lock.png" alt="">
                 </div>
-                <div class="login-error" role="alert"></div>
+
+                <div class="login-error" role="alert">
+                    @if (loginError(); as error) {
+                    {{ languageService.texts().login[error] }}
+                    } @else if (userDataService.hasError()) {
+                    {{ languageService.texts().login.dataLoadError }}
+                    }
+                </div>
             </div>
+
             <div class="login-buttons">
-                <button type="submit" class="login-button blue-button">
+                <button type="submit" class="login-button blue-button" [disabled]="isLoading()">
                     {{ languageService.texts().login.title }}
                 </button>
-                <button type="button" class="guest-button white-button" (click)="guestLogin()">
+
+                <button type="button" class="guest-button white-button" [disabled]="isLoading()" (click)="guestLogin()">
                     {{ languageService.texts().login.guestLogin }}
                 </button>
             </div>
         </form>
+
         <!--         <div class="login-demo-notice">
             <p>JOIN is a portfolio demonstration project. Public registration is intentionally
                 disabled to limit the collection and storage of personal data.</p>
@@ -38,6 +52,7 @@
             <p>You can explore JOIN using the Guest Login or the demo credentials provided in your email.</p>
         </div> -->
     </div>
+
     <footer class="login-footer">
         <a routerLink="/privacy-policy">{{ languageService.texts().login.privacyPolicy }}</a>
         <a routerLink="/legal-notice">{{ languageService.texts().login.legalNotice }}</a>

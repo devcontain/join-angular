@@ -1,16 +1,52 @@
-import { Service, signal } from '@angular/core';
+import { Service, signal, inject } from '@angular/core';
 import { Task as TaskModel } from '../../models/task-models';
 import * as guest from '../../data/guest-tasks';
 import { Contact as ContactModel } from '../../models/contact-models';
+import { UserData } from '../../models/api-models';
+import { IdService } from './id-service';
 
 export type TaskStatus = 'todo' | 'tasksinprogress' | 'awaitingfeedback' | 'done';
 
 @Service()
 export class Task {
-    readonly todo = signal<TaskModel[]>(structuredClone(guest.todo));
-    readonly tasksinprogress = signal<TaskModel[]>(structuredClone(guest.tasksinprogress));
-    readonly awaitingfeedback = signal<TaskModel[]>(structuredClone(guest.awaitingfeedback));
-    readonly done = signal<TaskModel[]>(structuredClone(guest.done));
+    private readonly idService = inject(IdService);
+
+    readonly todo = signal<TaskModel[]>([]);
+    readonly tasksinprogress = signal<TaskModel[]>([]);
+    readonly awaitingfeedback = signal<TaskModel[]>([]);
+    readonly done = signal<TaskModel[]>([]);
+
+    generateTaskId(): number {
+        const existingIds = [
+            ...this.todo(),
+            ...this.tasksinprogress(),
+            ...this.awaitingfeedback(),
+            ...this.done()
+        ].map(task => task.id);
+
+        return this.idService.generateId(existingIds);
+    }
+
+    loadUserTasks(data: UserData): void {
+        this.todo.set(structuredClone(data.todo));
+        this.tasksinprogress.set(structuredClone(data.tasksinprogress));
+        this.awaitingfeedback.set(structuredClone(data.awaitingfeedback));
+        this.done.set(structuredClone(data.done));
+    }
+
+    loadGuestTasks(): void {
+        this.todo.set(structuredClone(guest.todo));
+        this.tasksinprogress.set(structuredClone(guest.tasksinprogress));
+        this.awaitingfeedback.set(structuredClone(guest.awaitingfeedback));
+        this.done.set(structuredClone(guest.done));
+    }
+
+    clearTasks(): void {
+        this.todo.set([]);
+        this.tasksinprogress.set([]);
+        this.awaitingfeedback.set([]);
+        this.done.set([]);
+    }
 
     addTask(task: TaskModel, status: TaskStatus = 'todo'): void {
         this[status].update(tasks => [...tasks, task]);

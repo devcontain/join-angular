@@ -37,7 +37,8 @@ export const language = {
             privacyPolicy: "Privacy Policy",
             legalNotice: "Legal notice",
             logout: "Log out",
-            userMenu: "User menu"
+            userMenu: "User menu",
+            logoutError: "Logout failed. Try again."
         },
         login: {
             title: "Log in",
@@ -45,7 +46,15 @@ export const language = {
             password: "Password",
             guestLogin: "Guest Log in",
             privacyPolicy: "Privacy Policy",
-            legalNotice: "Legal Notice"
+            legalNotice: "Legal Notice",
+            invalidCredentials: "Invalid email or password.",
+            tooManyAttempts: "Too many attempts. Try again later.",
+            serverError: "Server unavailable. Try again later.",
+            dataLoadError: "Unable to load user data."
+        },
+        data: {
+            saveError: "Changes could not be saved.",
+            retry: "Try again"
         },
         moveTask: {
             title: "Move task to"
@@ -187,9 +196,10 @@ export const language = {
             addTaskAwaitFeedback: "Aufgabe zur Rückmeldung hinzufügen",
             addTask: "Neue Aufgabe",
             noTasksTodo: "Keine offenen Aufgaben",
-            noTasksInProgress: "Keine laufenden Aufgaben",
-            noTasksAwaitFeedback: "Keine Rückmeldungen offen",
+            noTasksInProgress: "Keine Aufgaben in Bearbeitung",
+            noTasksAwaitFeedback: "Keine Aufgaben warten auf Feedback",
             noTasksDone: "Keine erledigten Aufgaben",
+            noSearchResults: "Keine Aufgaben gefunden",
             search: "Suchen",
             subtasks: "Teilaufgaben",
             openTask: "Aufgabe öffnen",
@@ -214,7 +224,8 @@ export const language = {
             privacyPolicy: "Datenschutz",
             legalNotice: "Impressum",
             logout: "Abmelden",
-            userMenu: "Benutzermenü"
+            userMenu: "Benutzermenü",
+            logoutError: "Abmeldung fehlgeschlagen."
         },
         login: {
             title: "Anmelden",
@@ -222,7 +233,15 @@ export const language = {
             password: "Passwort",
             guestLogin: "Gastzugang",
             privacyPolicy: "Datenschutz",
-            legalNotice: "Impressum"
+            legalNotice: "Impressum",
+            invalidCredentials: "E-Mail oder Passwort falsch.",
+            tooManyAttempts: "Zu viele Versuche. Bitte später erneut versuchen.",
+            serverError: "Server nicht erreichbar. Bitte später erneut versuchen.",
+            dataLoadError: "Benutzerdaten konnten nicht geladen werden."
+        },
+        data: {
+            saveError: "Änderungen nicht gespeichert.",
+            retry: "Erneut versuchen"
         },
         moveTask: {
             title: "Verschieben nach"

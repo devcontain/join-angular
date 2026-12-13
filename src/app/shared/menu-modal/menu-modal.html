@@ -3,8 +3,13 @@
         [attr.aria-label]="languageService.texts().menu.userMenu">
         <a routerLink="/privacy-policy" class="open-menu-up">{{ languageService.texts().menu.privacyPolicy }}</a>
         <a routerLink="/legal-notice" class="open-menu-mid">{{ languageService.texts().menu.legalNotice }}</a>
-        <button type="button" class="open-menu-down" (click)="logout()">
+        <button type="button" class="open-menu-down" [disabled]="isLoggingOut()" (click)="logout()">
             {{ languageService.texts().menu.logout }}
         </button>
+        @if (logoutError()) {
+        <span class="logout-error" role="alert">
+            {{ languageService.texts().menu.logoutError }}
+        </span>
+        }
     </nav>
 </div>

@@ -212,10 +212,7 @@ button.add-task-button {
 }
 
 .add-task-overlay {
-    position: fixed;
-    inset: 0;
     z-index: 1000;
-    background-color: rgba(0, 0, 0, 0.3);
 }
 
 .add-task-modal {
@@ -241,6 +238,9 @@ button.add-task-button {
     width: 525px;
 
     app-task-form {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
         padding: var(--spacing-xl);
     }
 }
@@ -280,12 +280,6 @@ button.add-task-button {
 
     .empty-task-place {
         max-width: 392px;
-    }
-}
-
-@media (max-width: 1030px) {
-    main.board {
-        margin-bottom: 120px;
     }
 }
 

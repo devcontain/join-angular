@@ -1,4 +1,4 @@
-<div class="move-task-overlay" (click)="close()">
+<div class="move-task-overlay modal-overlay-base" (click)="close()">
     <div class="move-task-modal" role="dialog" aria-modal="true"
         [attr.aria-label]="languageService.texts().moveTask.title" (click)="$event.stopPropagation()">
         <h2>{{ languageService.texts().moveTask.title }}</h2>

@@ -5,9 +5,15 @@
     }
 
     @if (isEditing()) {
-    <button class="edit-close-button icon-button" type="button" aria-label="Close" (click)="closeForm()">
-        <img src="assets/images/cross.svg" alt="" />
-    </button>
+    <div class="edit-modal-header">
+        <span class="task-category" [class.user-story]="category() === 'User Story'">
+            {{ languageService.categoryLabel(category()) }}
+        </span>
+
+        <button class="edit-close-button icon-button" type="button" aria-label="Close" (click)="closeForm()">
+            <img src="assets/images/cross.svg" alt="" />
+        </button>
+    </div>
     }
 
     <form class="add-task-form-section" autocomplete="off" novalidate (ngSubmit)="createTask()">

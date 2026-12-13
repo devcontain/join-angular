@@ -2,7 +2,7 @@
     position: relative;
     margin-top: var(--content-top);
     margin-right: var(--content-right);
-    margin-bottom: 200px;
+    margin-bottom: var(--spacing-xxl);
     margin-left: var(--content-left);
     min-width: 0;
 }
@@ -43,18 +43,6 @@ h1.legal-head {
 .arrow-style:hover {
     background-color: #EEEEEE;
     transform: scale(1.175);
-}
-
-@media (max-width: 1300px) {
-    .law {
-        margin-bottom: 256px;
-    }
-}
-
-@media (max-width: 1030px) {
-    .law {
-        margin-bottom: 356px;
-    }
 }
 
 @media (max-width: 700px) {

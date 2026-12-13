@@ -1,5 +1,6 @@
 :root {
     --color-primary: #2a3647;
+    --color-primary-hover: #2f4766;
     --color-secondary: #29abe2;
     --color-active: #091931;
     --color-focus: #5dbee7;
@@ -76,7 +77,10 @@
 
     --button-height: 56px;
     --input-height: 50px;
-    --scrollbar-width: 4px;
+    --scrollbar-width: 6px;
+    --scrollbar-color: var(--color-placeholder);
+    --scrollbar-track: transparent;
+    --scrollbar-radius: var(--radius-md);
     --avatar-size: 42px;
 
     --header-height: 102px;
@@ -99,6 +103,7 @@
 
 @media (max-width: 1030px) {
     :root {
+        --content-top: 48px;
         --sidebar-width: 0px;
         --content-left: 48px;
     }
@@ -106,9 +111,9 @@
 
 @media (max-width: 700px) {
     :root {
+        --content-top: 24px;
         --header-height: 86px;
         --content-left: 16px;
-        --content-top: 110px;
         --content-right: 16px;
     }
 }

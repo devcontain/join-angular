@@ -1,0 +1,36 @@
+:host {
+    display: block;
+}
+
+.authenticated-layout:has(.task-modal-overlay),
+.authenticated-layout:has(.add-task-overlay),
+.authenticated-layout:has(.move-task-overlay),
+.authenticated-layout:has(app-contact-modal) {
+    z-index: 2000;
+    overflow: hidden;
+}
+
+@media (min-width: 1031px) {
+    .authenticated-layout:has(app-board) {
+        position: fixed;
+        top: var(--header-height);
+        bottom: 0;
+        left: 0;
+        right: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        --content-top: 48px;
+    }
+}
+
+@media (max-width: 1030px) {
+    .authenticated-layout {
+        position: fixed;
+        top: var(--header-height);
+        bottom: var(--bottom-nav-height);
+        left: 0;
+        right: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+}

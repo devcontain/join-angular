@@ -366,24 +366,41 @@ input[type='date']::-webkit-calendar-picker-indicator {
     }
 }
 
-.edit-mode {
-    .edit-close-button {
-        display: flex;
-        margin-left: auto;
-        margin-bottom: var(--spacing-lg);
-        width: 32px;
-        height: 32px;
+.edit-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    padding-bottom: var(--spacing-lg);
+}
 
-        img {
-            width: 24px;
-            height: 24px;
-        }
+.edit-close-button {
+    width: 32px;
+    height: 32px;
+
+    img {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+.edit-mode {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
+    .add-task-form-section {
+        min-height: 0;
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+        padding-right: var(--spacing-md);
     }
 
     .input-wrapper {
         flex-direction: column;
         gap: var(--spacing-md);
         min-height: 0;
+        flex-shrink: 0;
 
         .input-box {
             flex: 0 1 auto;
@@ -402,6 +419,7 @@ input[type='date']::-webkit-calendar-picker-indicator {
     }
 
     .bottom-section {
+        flex-shrink: 0;
         justify-content: flex-end;
         margin: var(--spacing-lg) 0 0;
     }
@@ -506,10 +524,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
     }
 
     .edit-mode {
-        .edit-close-button {
-            margin-bottom: var(--spacing-md);
-        }
-
         .bottom-section {
             margin-top: var(--spacing-md);
         }

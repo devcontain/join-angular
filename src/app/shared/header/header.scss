@@ -54,12 +54,20 @@
 }
 
 .menu-help-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+
     img {
+        width: 20px;
         height: 20px;
         border: 0;
+        transition: scale var(--transition-button);
 
         &:hover {
-            height: 22px;
+            scale: 1.1;
         }
     }
 }
@@ -91,17 +99,6 @@
         display: block;
         width: 64px;
         margin-left: 40px;
-    }
-
-    .menu-help-img img {
-        width: 20px;
-        margin-left: 2px;
-
-        &:hover {
-            margin-left: 0;
-            width: 22px;
-            height: 22px;
-        }
     }
 }
 

@@ -1,10 +1,12 @@
 @if (!isLoginPage()) {
 @if (menu.menuOpen()) {
-<app-menu-modal class="menu-animation" (closed)="menu.closeMenu()" />
+<app-menu-modal (closed)="menu.closeMenu()" />
 }
 
 <app-header />
 <app-sidebar />
 }
 
-<router-outlet />
+<div class="page-container" [class.authenticated-layout]="!isLoginPage()">
+    <router-outlet />
+</div>

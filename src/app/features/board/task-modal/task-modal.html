@@ -1,8 +1,10 @@
-<div class="task-modal-overlay" (click)="closeModal()">
+<div class="task-modal-overlay modal-overlay-base" (click)="closeModal()">
     <div class="task-modal" role="dialog" aria-modal="true" aria-labelledby="task-title"
         (click)="$event.stopPropagation()">
         <div class="task-modal-header">
-            <span class="task-category">{{ task().category }}</span>
+            <span class="task-category" [class.user-story]="task().category === 'User Story'">
+                {{ task().category }}
+            </span>
             <button type="button" class="close-button icon-button" aria-label="Close task" (click)="closeModal()">
                 <img src="assets/images/close.png" alt="" />
             </button>

@@ -40,6 +40,8 @@
 
 .mobile-move-place {
     flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-sm);
 }
 
 .collect-category {
@@ -49,22 +51,8 @@
 
 .user-story,
 .technical-task {
-    color: var(--color-surface);
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-normal);
-    line-height: 1.2;
-    padding: var(--spacing-xs) var(--spacing-md);
-    border-radius: var(--radius-sm);
     text-align: center;
     margin: 0;
-}
-
-.user-story {
-    background-color: var(--color-user-story);
-}
-
-.technical-task {
-    background-color: var(--color-technical-task);
 }
 
 .bord-title {
@@ -157,6 +145,14 @@
 @media (max-width: 1500px) {
     .move-mobile {
         display: flex;
+        flex-shrink: 0;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .user-story,
+    .technical-task {
+        font-size: var(--font-size-sm);
+        padding: var(--spacing-xs) var(--spacing-sm);
     }
 
     .todo-task-container:hover {

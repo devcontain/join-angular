@@ -4,15 +4,6 @@
     z-index: 1000;
 }
 
-.task-modal-overlay {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.75);
-}
-
 .task-modal {
     position: relative;
     display: flex;
@@ -38,14 +29,6 @@
     justify-content: space-between;
 }
 
-.task-category {
-    padding: var(--spacing-xs) var(--spacing-md);
-    border-radius: var(--radius-sm);
-    background: var(--color-technical-task);
-    color: var(--color-surface);
-    font-size: var(--font-size-base);
-}
-
 .close-button {
     width: 32px;
     height: 32px;
@@ -61,8 +44,6 @@
     min-height: 0;
     margin-top: var(--spacing-xl);
     overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-placeholder) transparent;
 
     h1 {
         margin: 0 0 var(--spacing-lg);
@@ -149,11 +130,22 @@
     }
 
     input {
-        width: 18px;
-        height: 18px;
+        appearance: none;
+        width: 24px;
+        height: 24px;
         margin: 0;
+        flex-shrink: 0;
         cursor: pointer;
-        accent-color: var(--color-primary);
+        background: url('/assets/images/check_button_unchecked.svg') center / contain no-repeat;
+
+        &:checked {
+            background-image: url('/assets/images/check_button_checked.svg');
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-secondary);
+            outline-offset: 3px;
+        }
     }
 }
 

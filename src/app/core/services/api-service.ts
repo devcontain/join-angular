@@ -29,11 +29,9 @@ export class ApiService {
     }
 
     getSession(): Observable<SessionResponse> {
-        return this.http.get<SessionResponse>(
-            `${this.apiUrl}/session.php`
-        );
+        return this.http.get<SessionResponse>(`${this.apiUrl}/me.php`);
     }
-
+    
     getUserData(): Observable<UserData> {
         return this.http.get<UserData>(
             `${this.apiUrl}/data.php`

@@ -66,7 +66,7 @@
     background-color: var(--color-surface);
     box-shadow: var(--shadow-default);
     border-radius: var(--radius-xl);
-    transition: 0.1s;
+    transition: var(--transition-card);
 
     &:hover {
         height: 184px;
@@ -87,7 +87,7 @@
 
 .summary-todo-done {
     width: 265px;
-    transition: 0.05s;
+    transition: var(--transition-card);
 
     img {
         height: 69px;
@@ -277,7 +277,7 @@
         height: 100%;
         text-align: center;
         background-color: var(--color-surface);
-        animation: handy-welcome 2s 2s forwards;
+        animation: handy-welcome var(--animation-welcome) var(--animation-welcome-delay) forwards;
     }
 
     @keyframes handy-welcome {

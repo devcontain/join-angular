@@ -148,7 +148,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
 
         input:checked+label {
             color: var(--color-surface);
-            font-weight: var(--font-weight-normal);
             border: 1px solid transparent;
 
             img {
@@ -173,10 +172,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
 .add-task-category {
     position: relative;
     z-index: 40;
-
-    .drop-down {
-        z-index: 2;
-    }
 }
 
 .add-task-subtask {
@@ -250,14 +245,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
                     background: transparent;
                     box-shadow: none;
                     cursor: pointer;
-
-                    &:hover,
-                    &:focus,
-                    &:active {
-                        border: none;
-                        background: transparent;
-                        box-shadow: none;
-                    }
                 }
 
                 img {
@@ -376,16 +363,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
 
     img {
         margin-right: 30px;
-    }
-}
-
-@keyframes notification-display {
-    from {
-        bottom: 0%;
-    }
-
-    to {
-        bottom: 58%;
     }
 }
 

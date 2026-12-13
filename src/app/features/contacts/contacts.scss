@@ -99,7 +99,8 @@ main.contacts {
     background-color: transparent;
     text-align: left;
     cursor: pointer;
-    transition: background-color var(--transition-fast);
+    transition: background-color var(--transition-card),
+        color var(--transition-card);
 
     &:hover {
         background-color: var(--color-hover);
@@ -291,17 +292,6 @@ main.contacts {
 
 .notification-display {
     display: flex !important;
-    animation: notification-display 0.9s;
-}
-
-@keyframes notification-display {
-    from {
-        bottom: 0;
-    }
-
-    to {
-        bottom: 58%;
-    }
 }
 
 @media (max-width: 1200px) {

@@ -7,7 +7,11 @@
     background-color: var(--color-surface);
     box-shadow: 0 0 8px 8px #00000009;
     box-sizing: border-box;
-    transition: background-color 0.1s, rotate 0.1s;
+    transition: background-color var(--transition-card),
+        box-shadow var(--transition-card),
+        transform var(--transition-card),
+        rotate var(--transition-card),
+        border-color var(--transition-card);
     cursor: grab;
 
     &:hover {

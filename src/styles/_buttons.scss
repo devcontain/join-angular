@@ -8,7 +8,10 @@
     padding: 0 var(--spacing-md);
     border-radius: var(--radius-md);
     cursor: pointer;
-    transition: var(--transition-fast);
+    transition: background-color var(--transition-button),
+    color var(--transition-button),
+    border-color var(--transition-button),
+    box-shadow var(--transition-button);
     white-space: nowrap;
 
     span {
@@ -62,7 +65,10 @@
     border-radius: var(--radius-circle);
     background-color: transparent;
     cursor: pointer;
-    transition: var(--transition-fast);
+    transition: background-color var(--transition-button),
+    color var(--transition-button),
+    border-color var(--transition-button),
+    box-shadow var(--transition-button);
 
     &:hover {
         background-color: var(--color-hover);
@@ -82,7 +88,10 @@
     color: var(--color-surface);
     box-shadow: var(--shadow-floating);
     cursor: pointer;
-    transition: var(--transition-fast);
+    transition: background-color var(--transition-button),
+    color var(--transition-button),
+    border-color var(--transition-button),
+    box-shadow var(--transition-button);
 
     &:hover {
         background-color: var(--color-secondary);

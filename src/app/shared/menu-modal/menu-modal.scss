@@ -15,7 +15,6 @@
     height: 156px;
     background-color: var(--color-primary);
     border-radius: var(--radius-lg) 0 var(--radius-lg) var(--radius-lg);
-    animation: open-menu-animation 0.5s;
 
     a,
     button {
@@ -44,14 +43,4 @@
 
 .open-menu-down {
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-}
-
-@keyframes open-menu-animation {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
 }

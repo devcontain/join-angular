@@ -52,7 +52,7 @@
     margin-top: 19px;
     border-radius: 42px;
     cursor: pointer;
-    transition: transform 0.1s ease;
+    transition: transform var(--transition-button);
 
     img {
         filter: invert(56%) sepia(81%) saturate(1182%) hue-rotate(165deg) brightness(94%) contrast(87%);

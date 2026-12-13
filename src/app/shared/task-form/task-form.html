@@ -48,7 +48,7 @@
                     </div>
 
                     @if (assignedToDropdownOpen()) {
-                    <div class="drop-down custom-scrollbar">
+                    <div class="drop-down custom-scrollbar menu-animation">
                         @for (contact of contactService.sortedContacts(); track contact.id) {
                         <div class="contact-list-entry" [class.selected]="isContactSelected(contact.id)"
                             (click)="toggleContact(contact.id)">
@@ -148,7 +148,7 @@
                         {{ languageService.texts().taskForm.required }}</span>
 
                     @if (categoryDropdownOpen()) {
-                    <div class="drop-down-category">
+                    <div class="drop-down-category menu-animation">
                         @for (item of categories; track item) {
                         <div class="drop-down-category-entry"
                             (mousedown)="selectCategory(item); $event.preventDefault()">

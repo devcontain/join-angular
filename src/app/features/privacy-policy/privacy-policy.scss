@@ -43,7 +43,7 @@ h1.legal-head {
     padding: 0;
     background: transparent;
     cursor: pointer;
-    transition: transform 0.1s ease;
+    transition: transform var(--transition-button);
 
     &:hover {
         background-color: #EEEEEE;

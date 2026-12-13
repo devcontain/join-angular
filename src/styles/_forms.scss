@@ -6,6 +6,8 @@
     border-radius: var(--radius-md);
     font-size: var(--font-size-md);
     background-color: var(--color-surface);
+    transition: border-color var(--transition-fast),
+        background-color var(--transition-fast);
 
     &:focus {
         outline: none;
@@ -47,6 +49,7 @@
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
     background-color: var(--color-surface);
+    transition: border-color var(--transition-fast);
 
     &:focus-within {
         border-color: var(--color-focus);
@@ -101,8 +104,9 @@
     box-sizing: border-box;
     height: 29px;
     padding-top: var(--spacing-sm);
+    font-family: var(--font-family-error);
     font-size: var(--font-size-base);
-    font-weight: bolder;
+    font-weight: var(--font-weight-normal);
     color: var(--color-error);
 }
 

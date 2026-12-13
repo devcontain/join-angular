@@ -43,7 +43,8 @@
     align-items: center;
     padding: var(--spacing-sm) 56px;
     margin-top: 20px;
-    transition: var(--transition-normal);
+    transition: background-color var(--transition-menu),
+        color var(--transition-menu);
 
     &:hover {
         background-color: #2f4766;

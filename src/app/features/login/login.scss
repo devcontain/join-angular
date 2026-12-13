@@ -28,7 +28,7 @@
     width: 100px;
     height: auto;
     z-index: 10;
-    animation: logo-animation 1600ms ease-in-out both;
+    animation: logo-animation var(--animation-login) both;
 
     img {
         display: block;
@@ -44,7 +44,7 @@
 .login-content {
     width: 100%;
     gap: var(--spacing-md);
-    animation: login-animation 1600ms ease-in-out both;
+    animation: login-animation var(--animation-login) both;
 }
 
 .login-card {
@@ -129,7 +129,9 @@
         border-radius: var(--radius-sm);
         font-size: var(--font-size-md);
         font-weight: var(--font-weight-bold);
-        transition: background-color 125ms, border-color 125ms, color 125ms;
+        transition: background-color var(--transition-button),
+            border-color var(--transition-button),
+            color var(--transition-button);
 
         &:hover {
             box-shadow: none;
@@ -172,7 +174,7 @@
     justify-content: center;
     align-items: center;
     gap: var(--spacing-xl);
-    animation: login-animation 1600ms ease-in-out both;
+    animation: login-animation var(--animation-login) both;
 
     a {
         color: var(--color-placeholder);
@@ -219,7 +221,7 @@
 @media (max-width: 700px) {
     .login-page {
         padding: 120px var(--spacing-lg) 80px;
-        animation: background-animation 1600ms ease-in-out both;
+        animation: background-animation var(--animation-login) both;
     }
 
     .login-card {
@@ -252,14 +254,14 @@
         width: 64px;
 
         .logo-dark {
-            animation: dark-logo-animation 1600ms ease-in-out both;
+            animation: dark-logo-animation var(--animation-login) both;
         }
 
         .logo-light {
             display: block;
             position: absolute;
             inset: 0;
-            animation: light-logo-animation 1600ms ease-in-out both;
+            animation: light-logo-animation var(--animation-login) both;
         }
     }
 

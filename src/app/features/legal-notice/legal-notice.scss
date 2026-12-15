@@ -5,6 +5,7 @@
     margin-bottom: var(--spacing-xxl);
     margin-left: var(--content-left);
     min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .place-law-head {
@@ -12,24 +13,27 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: var(--content-heading-gap);
+    gap: 16px;
+
+    img {
+        width: 21.33px;
+        height: 20.74px;
+    }
 }
 
-h1.legal-head {
+.legal-head {
     font-weight: 700;
     font-size: 61px;
     line-height: 1.2;
     margin: 0;
-}
-
-.place-law-head img {
-    width: 21.33px;
-    height: 20.74px;
+    min-width: 0;
 }
 
 .arrow-style {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0;
     width: 32px;
     height: 32px;
     border-radius: 42px;
@@ -38,27 +42,74 @@ h1.legal-head {
     background: transparent;
     cursor: pointer;
     transition: transform var(--transition-button);
-}
 
-.arrow-style:hover {
-    background-color: #EEEEEE;
-    transform: scale(1.175);
-}
-
-@media (max-width: 700px) {
-    .legal-head {
-        font-size: 47px;
+    &:hover {
+        background-color: #EEEEEE;
+        transform: scale(1.175);
     }
 }
 
-@media (max-width: 450px) {
-    .legal-head {
-        font-size: 46px;
+@media (max-width: 900px) {
+    .law {
+        h1 {
+            font-size: 40px;
+        }
+
+        h2 {
+            font-size: 32px;
+        }
+
+        h3 {
+            font-size: 24px;
+        }
+
+        h4 {
+            font-size: 20px;
+        }
+    }
+}
+
+@media (max-width: 700px) {
+    .law {
+        h1 {
+            font-size: 32px;
+        }
+
+        h2 {
+            font-size: 26px;
+        }
+
+        h3 {
+            font-size: 22px;
+        }
+
+        h4 {
+            font-size: 18px;
+        }
+
+        p,
+        li {
+            font-size: 16px;
+        }
+    }
+
+    .place-law-head {
+        margin-bottom: 32px;
     }
 }
 
 @media (max-width: 400px) {
-    .legal-head {
-        font-size: 34px;
+    .law {
+        h1 {
+            font-size: 24px;
+        }
+
+        h2 {
+            font-size: 22px;
+        }
+
+        h3 {
+            font-size: 20px;
+        }
     }
 }

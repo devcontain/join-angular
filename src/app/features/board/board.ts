@@ -54,6 +54,13 @@ export class Board {
     { initialValue: false }
   );
 
+  readonly isDragDisabled = toSignal(
+    this.breakpointObserver.observe('(max-width: 700px)').pipe(
+      map(state => state.matches)
+    ),
+    { initialValue: false }
+  );
+
   onTaskDrop(event: CdkDragDrop<TaskModel[]>): void {
     const source = event.previousContainer.data;
     const target = event.container.data;

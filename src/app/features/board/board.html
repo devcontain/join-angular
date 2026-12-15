@@ -37,13 +37,13 @@
                     (click)="openAddTask('todo')"></button>
             </div>
 
-            <div class="single-task" id="to_do_place" cdkDropList cdkScrollable [cdkDropListData]="taskservice.todo()"
-                (cdkDropListDropped)="onTaskDrop($event)"
+            <div class="single-task" id="to_do_place" cdkDropList cdkScrollable [cdkDropListDisabled]="isDragDisabled()"
+                [cdkDropListData]="taskservice.todo()" (cdkDropListDropped)="onTaskDrop($event)"
                 [cdkDropListOrientation]="isHorizontal() ? 'horizontal' : 'vertical'">
 
                 @for (task of filteredtodo(); track task.id) {
-                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
-                    (move)="openMoveTask($event)" />
+                <app-task-card cdkDrag [cdkDragDisabled]="isDragDisabled()" [cdkDragData]="task" [task]="task"
+                    (click)="openTask(task)" (move)="openMoveTask($event)" />
                 } @empty {
                 <div class="empty-task-place">
                     {{ languageService.texts().board.noTasksTodo }}
@@ -53,8 +53,8 @@
                 <div class="task-drop-zone" aria-hidden="true"></div>
             </div>
 
-            <div class="task-end-drop-zone" cdkDropList [cdkDropListData]="taskservice.todo()"
-                (cdkDropListDropped)="onTaskDropAtEnd($event)">
+            <div class="task-end-drop-zone" cdkDropList [cdkDropListDisabled]="isDragDisabled()"
+                [cdkDropListData]="taskservice.todo()" (cdkDropListDropped)="onTaskDropAtEnd($event)">
             </div>
         </div>
 
@@ -69,12 +69,13 @@
             </div>
 
             <div class="single-task" id="in_progress_place" cdkDropList cdkScrollable
-                [cdkDropListData]="taskservice.tasksinprogress()" (cdkDropListDropped)="onTaskDrop($event)"
+                [cdkDropListDisabled]="isDragDisabled()" [cdkDropListData]="taskservice.tasksinprogress()"
+                (cdkDropListDropped)="onTaskDrop($event)"
                 [cdkDropListOrientation]="isHorizontal() ? 'horizontal' : 'vertical'">
 
                 @for (task of filteredinprogress(); track task.id) {
-                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
-                    (move)="openMoveTask($event)" />
+                <app-task-card cdkDrag [cdkDragDisabled]="isDragDisabled()" [cdkDragData]="task" [task]="task"
+                    (click)="openTask(task)" (move)="openMoveTask($event)" />
                 } @empty {
                 <div class="empty-task-place">
                     {{ languageService.texts().board.noTasksInProgress }}
@@ -84,8 +85,8 @@
                 <div class="task-drop-zone" aria-hidden="true"></div>
             </div>
 
-            <div class="task-end-drop-zone" cdkDropList [cdkDropListData]="taskservice.tasksinprogress()"
-                (cdkDropListDropped)="onTaskDropAtEnd($event)">
+            <div class="task-end-drop-zone" cdkDropList [cdkDropListDisabled]="isDragDisabled()"
+                [cdkDropListData]="taskservice.tasksinprogress()" (cdkDropListDropped)="onTaskDropAtEnd($event)">
             </div>
         </div>
 
@@ -100,12 +101,13 @@
             </div>
 
             <div class="single-task" id="await_feedback_place" cdkDropList cdkScrollable
-                [cdkDropListData]="taskservice.awaitingfeedback()" (cdkDropListDropped)="onTaskDrop($event)"
+                [cdkDropListDisabled]="isDragDisabled()" [cdkDropListData]="taskservice.awaitingfeedback()"
+                (cdkDropListDropped)="onTaskDrop($event)"
                 [cdkDropListOrientation]="isHorizontal() ? 'horizontal' : 'vertical'">
 
                 @for (task of filteredawaitfeedback(); track task.id) {
-                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
-                    (move)="openMoveTask($event)" />
+                <app-task-card cdkDrag [cdkDragDisabled]="isDragDisabled()" [cdkDragData]="task" [task]="task"
+                    (click)="openTask(task)" (move)="openMoveTask($event)" />
                 } @empty {
                 <div class="empty-task-place">
                     {{ languageService.texts().board.noTasksAwaitFeedback }}
@@ -115,8 +117,8 @@
                 <div class="task-drop-zone" aria-hidden="true"></div>
             </div>
 
-            <div class="task-end-drop-zone" cdkDropList [cdkDropListData]="taskservice.awaitingfeedback()"
-                (cdkDropListDropped)="onTaskDropAtEnd($event)">
+            <div class="task-end-drop-zone" cdkDropList [cdkDropListDisabled]="isDragDisabled()"
+                [cdkDropListData]="taskservice.awaitingfeedback()" (cdkDropListDropped)="onTaskDropAtEnd($event)">
             </div>
         </div>
 
@@ -127,23 +129,22 @@
                 </h2>
             </div>
 
-            <div class="single-task" id="done_place" cdkDropList cdkScrollable [cdkDropListData]="taskservice.done()"
-                (cdkDropListDropped)="onTaskDrop($event)"
+            <div class="single-task" id="done_place" cdkDropList cdkScrollable [cdkDropListDisabled]="isDragDisabled()"
+                [cdkDropListData]="taskservice.done()" (cdkDropListDropped)="onTaskDrop($event)"
                 [cdkDropListOrientation]="isHorizontal() ? 'horizontal' : 'vertical'">
 
                 @for (task of filtereddone(); track task.id) {
-                <app-task-card cdkDrag [cdkDragData]="task" [task]="task" (click)="openTask(task)"
-                    (move)="openMoveTask($event)" />
+                <app-task-card cdkDrag [cdkDragDisabled]="isDragDisabled()" [cdkDragData]="task" [task]="task"
+                    (click)="openTask(task)" (move)="openMoveTask($event)" />
                 } @empty {
                 <div class="empty-task-place">
                     {{ languageService.texts().board.noTasksDone }}
                 </div>
                 }
-
             </div>
 
-            <div class="task-end-drop-zone" cdkDropList [cdkDropListData]="taskservice.done()"
-                (cdkDropListDropped)="onTaskDropAtEnd($event)">
+            <div class="task-end-drop-zone" cdkDropList [cdkDropListDisabled]="isDragDisabled()"
+                [cdkDropListData]="taskservice.done()" (cdkDropListDropped)="onTaskDropAtEnd($event)">
             </div>
         </div>
     </section>

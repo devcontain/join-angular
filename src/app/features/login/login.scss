@@ -220,7 +220,7 @@
 
 @media (max-width: 700px) {
     .login-page {
-        padding: 120px var(--spacing-lg) 80px;
+        padding: 160px var(--spacing-lg) 80px;
         animation: background-animation var(--animation-login) both;
     }
 
@@ -249,9 +249,10 @@
     }
 
     .join-logo {
-        top: var(--spacing-xl);
-        left: var(--spacing-xl);
-        width: 64px;
+        top: 24px;
+        left: 24px;
+        width: 48px;
+        animation: mobile-logo-animation var(--animation-login) both;
 
         .logo-dark {
             animation: dark-logo-animation var(--animation-login) both;
@@ -265,25 +266,20 @@
         }
     }
 
-    .login-footer {
-        bottom: var(--spacing-lg);
-        gap: var(--spacing-lg);
-    }
-
-    @keyframes logo-animation {
+    @keyframes mobile-logo-animation {
 
         0%,
         30% {
             top: 50%;
             left: 50%;
-            width: 100px;
+            width: 80px;
             transform: translate(-50%, -50%);
         }
 
         100% {
-            top: var(--spacing-xl);
-            left: var(--spacing-xl);
-            width: 64px;
+            top: 24px;
+            left: 24px;
+            width: 48px;
             transform: translate(0, 0);
         }
     }

@@ -289,8 +289,12 @@
 }
 
 @media only screen and (max-width: 700px) {
+    .summary-margin {
+        margin-top: 24px;
+    }
+
     .summary-join-360 {
-        height: 104px;
+        height: auto;
         max-width: 396px;
 
         h1 {
@@ -307,14 +311,16 @@
     }
 
     .summary-tasks-flex {
-        margin-top: 40px;
+        margin-top: 32px;
         width: 396px;
-        height: 384px;
+        max-width: 100%;
+        height: auto;
     }
 
     .summary-tasks {
         width: 100%;
-        height: 100%;
+        height: auto;
+        max-height: none;
         margin: 0;
     }
 
@@ -356,7 +362,7 @@
     }
 
     .summary-urgent-flex {
-        width: 396px;
+        width: 100%;
 
         &:hover {
             margin-bottom: -5px;
@@ -385,6 +391,10 @@
         }
     }
 
+    .summary-board-progress-flex {
+        margin-top: 16px;
+    }
+
     .summary-board-progress {
         height: 116px;
         width: 116px;
@@ -410,8 +420,7 @@
         max-width: 310px;
     }
 
-    .summary-tasks-flex,
-    .summary-urgent-flex {
+    .summary-tasks-flex {
         width: 310px;
     }
 
@@ -465,5 +474,43 @@
 
     .summary-board-progressr:hover {
         margin-left: -2px;
+    }
+}
+
+@media (max-width: 700px) and (hover: none) {
+    .summary-todo-done:hover {
+        width: 186px;
+        height: 110px;
+        margin-bottom: 0;
+    }
+
+    .summary-urgent-flex:hover {
+        height: 110px;
+        margin-bottom: 0;
+    }
+
+    .summary-board-progress:hover {
+        width: 116px;
+        height: 116px;
+        margin-top: 0;
+    }
+
+    .summary-board-progressl:hover {
+        margin-right: 0;
+    }
+
+    .summary-board-progressr:hover {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 500px) and (hover: none) {
+    .summary-todo-done:hover {
+        width: 145px;
+    }
+
+    .summary-board-progress:hover {
+        width: 95px;
+        height: 95px;
     }
 }

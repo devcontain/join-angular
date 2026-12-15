@@ -1,4 +1,4 @@
-@if (!isLoginPage()) {
+@if (showAuthenticatedLayout()) {
 @if (menu.menuOpen()) {
 <app-menu-modal (closed)="menu.closeMenu()" />
 }
@@ -7,9 +7,12 @@
 <app-sidebar />
 }
 
-<div class="page-container" [class.authenticated-layout]="!isLoginPage()">
+<div class="page-container"
+    [class.authenticated-layout]="showAuthenticatedLayout()"
+    [class.public-legal-layout]="isPublicLegalPage()">
     <router-outlet />
 </div>
+
 @if (userDataService.hasSaveError()) {
 <div class="data-save-error" role="alert">
     <span>{{ languageService.texts().data.saveError }}</span>

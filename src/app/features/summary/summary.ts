@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { Task } from '../../core/services/task-service';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../core/services/language-service';
+import { AuthService } from '../../core/services/auth-service';
 
 @Component({
   imports: [RouterLink],
@@ -12,6 +13,13 @@ import { LanguageService } from '../../core/services/language-service';
 export class Summary {
   readonly taskservice = inject(Task);
   readonly languageService = inject(LanguageService);
+  readonly authService = inject(AuthService);
+
+  readonly userName = computed(() =>
+    this.authService.isAuthenticated()
+      ? this.authService.userName()
+      : ''
+  );
 
   readonly greeting = this.getGreeting();
   readonly todocount = computed(() => this.taskservice.todo().length);

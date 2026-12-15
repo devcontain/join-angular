@@ -8,6 +8,7 @@ import { Header } from './shared/header/header';
 import { Sidebar } from './shared/sidebar/sidebar';
 import { UserDataService } from './core/services/user-data-service';
 import { LanguageService } from './core/services/language-service';
+import { AuthService } from './core/services/auth-service';
 
 @Component({
   selector: 'app-root',
@@ -26,6 +27,7 @@ import { LanguageService } from './core/services/language-service';
 export class App {
   readonly userDataService = inject(UserDataService);
   readonly languageService = inject(LanguageService);
+  readonly authService = inject(AuthService);
   protected readonly title = signal('join-angular');
   readonly menu = inject(Menu);
   private readonly router = inject(Router);
@@ -40,6 +42,17 @@ export class App {
 
   readonly isLoginPage = computed(() =>
     this.currentRoute().split(/[?#]/)[0] === '/login'
+  );
+
+  readonly showAuthenticatedLayout = computed(() =>
+    this.authService.isLoggedIn() && !this.isLoginPage()
+  );
+
+  readonly isPublicLegalPage = computed(() =>
+    !this.authService.isLoggedIn() &&
+    ['/privacy-policy', '/legal-notice'].includes(
+      this.currentRoute().split(/[?#]/)[0]
+    )
   );
 
   onBeforeUnload(event: BeforeUnloadEvent): void {

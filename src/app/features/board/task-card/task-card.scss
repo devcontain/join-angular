@@ -160,7 +160,23 @@
         padding: var(--spacing-xs) var(--spacing-sm);
     }
 
-    .todo-task-container:hover {
-        rotate: 3deg;
+    .todo-task-container {
+        cursor: pointer;
+
+        &:hover,
+        &:active {
+            rotate: 3deg;
+            cursor: pointer;
+        }
+    }
+}
+
+@media (max-width: 700px) {
+    .todo-task-container {
+
+        &:hover,
+        &:active {
+            rotate: 0deg;
+        }
     }
 }

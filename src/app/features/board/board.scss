@@ -275,6 +275,7 @@ button.add-task-button {
 
         app-task-card {
             flex: 0 0 auto;
+            touch-action: auto;
         }
     }
 
@@ -306,6 +307,14 @@ button.add-task-button {
 
     .add-task-new-button {
         display: block;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .task-end-drop-zone,
+    .task-drop-zone {
+        display: none;
     }
 }
 
